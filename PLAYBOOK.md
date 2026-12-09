@@ -28,7 +28,16 @@ Use Linux, Python 3.11 ou posterior e Codex CLI. O primeiro teste no terminal us
    git clone https://github.com/inematds/execucao-longa.git "$HOME/projetos/execucao-longa"
    ```
 
-   Use o comando de clone se ainda não tiver uma cópia. Se o arquivo compartilhado vier de uma versão anterior, ajuste nele os rótulos e a última linha para refletir o padrão descrito no passo 5.
+   Use o comando de clone se ainda não tiver uma cópia. Confira se a regra já inclui a linha de situação.
+
+   ```bash
+   regra_avisos="$HOME/projetos/execucao-longa/regras/avisos-terminal.md"
+   sed -n '/Situação:/p' "$regra_avisos"
+   ```
+
+   Se o comando não mostrar nada, edite esse arquivo compartilhado. Substitua o item que começa com **Fim da sua parte** pelo texto abaixo e atualize a última linha do exemplo para `+ Situação: aguardando sua decisão. Pode fechar o terminal.` Repita o comando para confirmar a mudança.
+
+   > Fim da sua parte. Comece a última linha com "Situação:" e diga se terminou, falhou, aguarda resposta ou segue em execução. Use `+ ` com "Pode fechar o terminal" quando nada depende dele. Use `! ` com "NÃO feche o terminal" quando um processo ainda depende da sessão. Uma pergunta pendente pode esperar no histórico quando a sessão puder ser retomada.
 2. 🧠 Abra a raiz do kit e instale primeiro em uma pasta temporária.
 
    ```bash
