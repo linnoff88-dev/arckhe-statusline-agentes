@@ -37,9 +37,10 @@ Use Linux, Python 3.11 ou posterior e Codex CLI. O primeiro teste no terminal us
    python3 instalar.py --codex-home "$perfil_teste" --regra "$regra_avisos"
    python3 -m json.tool "$perfil_teste/hooks.json"
    sed -n '/^status_line/p' "$perfil_teste/config.toml"
+   readlink "$perfil_teste/hooks/avisos-terminal.md"
    ```
 
-   Ajuste `regra_avisos` se o arquivo estiver em outro lugar. O comando deve mostrar um grupo `SessionStart` com o caminho do hook. Em `config.toml`, a seção `[tui]` deve conter `status_line`.
+   Ajuste `regra_avisos` se o arquivo estiver em outro lugar. O último comando deve mostrar o caminho do arquivo compartilhado. O comando deve mostrar um grupo `SessionStart` com o caminho do hook. Em `config.toml`, a seção `[tui]` deve conter `status_line`.
 
 3. 🤖 Rode `python3 -m unittest discover -s tests -v`. A suíte monta perfis temporários e verifica a leitura da regra, a execução sem aviso fora do terminal e a preservação dos hooks e da barra configurada.
 4. 🧠 Instale no perfil que você usa. Se ele compartilhar `hooks.json` com outro perfil, o hook vai para o arquivo compartilhado e a barra é configurada no `config.toml` do perfil escolhido.
@@ -52,6 +53,15 @@ Use Linux, Python 3.11 ou posterior e Codex CLI. O primeiro teste no terminal us
 
    Se o Codex pedir login, entre com a sua conta antes do teste. Para um hook novo, digite `/hooks` no Codex. Revise o comando de `SessionStart`, confira se ele aponta para o hook deste kit e marque a entrada como confiável. Confira que ela aparece habilitada.
 5. 🧠 Abra uma sessão nova e peça para rodar `python3 -m unittest discover -s tests -v` na raiz do kit. Confira o rodapé e procure o bloco com `Terminei` ou `Falhou`, `Próximo` quando houver, `Sua resposta` quando depender de você e `Situação` na última linha.
+
+   ```diff
+   - Terminei: rodei os testes do kit.
+   + Próximo: instalar no perfil habitual após sua decisão.
+   ! Sua resposta: qual perfil deve receber a instalação?
+   + Situação: aguardando sua decisão. Pode fechar o terminal.
+   ```
+
+   Diga que o terminal pode ser fechado quando nenhum processo depende dele. Se houver um processo preso à sessão, escreva `! Situação: NÃO feche o terminal` e explique o que ainda depende dela. Uma decisão pendente pode esperar no histórico quando a sessão puder ser retomada.
 
 ## Operação e recuperação
 

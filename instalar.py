@@ -25,13 +25,11 @@ def configurar_barra(original):
     tui["status_line"] = CAMPOS
     linha = "status_line = " + json.dumps(CAMPOS)
     chave = r"""(?:tui|"tui"|'tui')"""
-    secao = re.search(rf"^[ \t]*\[[ \t]*{chave}[ \t]*\][ \t]*(?:#.*)?$", original, re.M)
-    inline = re.search(rf"^[ \t]*{chave}[ \t]*=[ \t]*\{{([^\n]*)", original, re.M)
     candidatos = []
-    if secao:
+    for secao in re.finditer(rf"^[ \t]*\[[ \t]*{chave}[ \t]*\][ \t]*(?:#.*)?$", original, re.M):
         fim = secao.end()
         candidatos.append(original[:fim] + "\n" + linha + "\n" + original[fim:].removeprefix("\n"))
-    if inline:
+    for inline in re.finditer(rf"^[ \t]*{chave}[ \t]*=[ \t]*\{{([^\n]*)", original, re.M):
         inicio = inline.start(1)
         for fechamento in re.finditer(r"\}(?=[ \t]*(?:#.*)?$)", inline[1]):
             fim = inicio + fechamento.start()
@@ -52,18 +50,27 @@ def configurar_barra(original):
 def atualizar_json(original, comando):
     dados = json.loads(original or "{}")
     grupos = dados.setdefault("hooks", {}).setdefault("SessionStart", [])
-    for grupo in grupos:
-        if any(hook.get("command") == comando for hook in grupo["hooks"]):
-            return original
-    grupos.append({
-        "matcher": "startup|resume|clear|compact",
-        "hooks": [{
+    matcher = "startup|resume|clear|compact"
+    instalados = [
+        (grupo, hook)
+        for grupo in grupos for hook in grupo["hooks"]
+        if hook.get("command") == comando
+    ]
+    if len(instalados) == 1 and instalados[0][0].get("matcher") in (None, matcher):
+        return original
+    if instalados:
+        handler = instalados[0][1]
+        for grupo, hook in instalados:
+            grupo["hooks"].remove(hook)
+        grupos[:] = [grupo for grupo in grupos if grupo["hooks"]]
+    else:
+        handler = {
             "type": "command",
             "command": comando,
             "timeout": 5,
             "statusMessage": "Carregando avisos do terminal",
-        }],
-    })
+        }
+    grupos.append({"matcher": matcher, "hooks": [handler]})
     return json.dumps(dados, ensure_ascii=False, indent=2) + "\n"
 
 

@@ -7,7 +7,7 @@ import tempfile
 import tomllib
 import unittest
 
-from instalar import CAMPOS, configurar_barra, instalar
+from instalar import CAMPOS, atualizar_json, configurar_barra, instalar
 
 
 class InstalacaoTest(unittest.TestCase):
@@ -46,11 +46,23 @@ class InstalacaoTest(unittest.TestCase):
             '[ "tui" ]\nshow_tooltips = false\n',
             'tui = { show_tooltips = false } # comentário com }\n',
             'tui.show_tooltips = false\n',
+            "developer_instructions = '''\n[tui]\n'''\n[tui]\nshow_tooltips = false\n",
         ):
             with self.subTest(original=original):
                 esperado = tomllib.loads(original)
                 esperado["tui"]["status_line"] = CAMPOS
                 self.assertEqual(tomllib.loads(configurar_barra(original)), esperado)
+
+    def test_amplia_hook_instalado_sem_mudar_outro_hook_do_grupo(self):
+        outro = {"type": "command", "command": "true"}
+        aviso = {"type": "command", "command": "python3 aviso.py", "timeout": 10}
+        grupo = {"matcher": "resume", "hooks": [outro, aviso]}
+        original = json.dumps({"hooks": {"SessionStart": [grupo]}})
+        atualizado = json.loads(atualizar_json(original, aviso["command"]))
+        self.assertEqual(atualizado["hooks"]["SessionStart"], [
+            {"matcher": "resume", "hooks": [outro]},
+            {"matcher": "startup|resume|clear|compact", "hooks": [aviso]},
+        ])
 
     def test_perfil_com_hooks_compartilhados_mantem_config_propria(self):
         self.perfil.mkdir()
