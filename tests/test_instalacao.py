@@ -104,5 +104,72 @@ class InstalacaoTest(unittest.TestCase):
         self.assertEqual(executar("codex-tui", {**env, "LONGRUN_AVISOS": "0"}), "")
 
 
+class BarraClaudeTest(unittest.TestCase):
+    def setUp(self):
+        pasta = tempfile.TemporaryDirectory()
+        self.addCleanup(pasta.cleanup)
+        self.base = Path(pasta.name)
+        self.perfil = self.base / "codex"
+        self.claude = self.base / "claude com espaço"
+        self.regra = self.base / "regra.md"
+        self.regra.write_text("Situação.\n")
+
+    def test_configura_barra_e_repete_sem_mudar(self):
+        self.claude.mkdir()
+        settings = self.claude / "settings.json"
+        settings.write_text('{"model": "opus"}\n')
+        instalar(self.perfil, self.regra, migrar=False, claude=self.claude)
+        dados = json.loads(settings.read_text())
+        self.assertEqual(dados["model"], "opus")
+        self.assertIn("statusline-agentes.py", dados["statusLine"]["command"])
+        self.assertTrue((self.claude / "statusline-agentes.py").is_symlink())
+        self.assertTrue(settings.with_suffix(".json.antes-statusline").is_file())
+        original = settings.read_bytes()
+        instalar(self.perfil, self.regra, migrar=False, claude=self.claude)
+        self.assertEqual(settings.read_bytes(), original)
+
+    def test_preserva_barra_existente_sem_criar_arquivo(self):
+        self.claude.mkdir()
+        settings = self.claude / "settings.json"
+        original = '{"statusLine": {"type": "command", "command": "minha-barra"}}\n'
+        settings.write_text(original)
+        instalar(self.perfil, self.regra, migrar=False, claude=self.claude)
+        self.assertEqual(settings.read_text(), original)
+        self.assertFalse((self.claude / "statusline-agentes.py").exists())
+
+    def test_erro_no_claude_nao_instala_o_codex(self):
+        self.claude.mkdir()
+        (self.claude / "settings.json").write_text("[]")
+        with self.assertRaises(ValueError):
+            instalar(self.perfil, self.regra, migrar=False, claude=self.claude)
+        self.assertFalse(self.perfil.exists())
+
+    def test_barra_mostra_campos_nativos(self):
+        instalar(self.perfil, self.regra, migrar=False, claude=self.claude)
+        comando = json.loads((self.claude / "settings.json").read_text())["statusLine"]["command"]
+        payload = {
+            "workspace": {"project_dir": str(self.base / "meu-projeto")},
+            "model": {"display_name": "Opus 5.5"}, "effort": {"level": "high"},
+            "context_window": {"used_percentage": 34, "remaining_percentage": 66},
+            "rate_limits": {"five_hour": {"used_percentage": 12.4},
+                            "seven_day": {"used_percentage": 25}},
+        }
+
+        def executar(entrada):
+            return subprocess.run(
+                comando, shell=True, input=entrada, text=True,
+                capture_output=True, check=True,
+            ).stdout.strip()
+
+        self.assertEqual(
+            executar(json.dumps(payload)),
+            "meu-projeto · Opus 5.5 high · contexto 66% livre · 5h 12% · semana 25%",
+        )
+        self.assertEqual(executar("{}"), "Claude")
+        self.assertEqual(executar(""), "Claude")
+        self.assertEqual(executar("não é json"), "Claude")
+        self.assertEqual(executar('{"rate_limits": {"five_hour": null}, "context_window": {}}'), "Claude")
+
+
 if __name__ == "__main__":
     unittest.main()

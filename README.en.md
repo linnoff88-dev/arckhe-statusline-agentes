@@ -6,9 +6,9 @@
 
 ## What it is
 
-See the Codex context window and usage limits while it works. At the end of a task, see what got done, what comes next, what needs your reply, and whether you can close the terminal.
+See the context and limits of Codex and Claude Code as they work. When you wrap up a task, see what was done, what comes next, what needs your input, and whether you can close the terminal.
 
-The status bar uses native Codex fields. The notice reads the same rule file that Claude uses through `hook-longrun`. Claude continues to manage its existing status bar and hook through its own configuration.
+Each status bar uses its agent’s native fields. The Codex wrap-up notice reads the same file Claude uses through `hook-longrun`. If Claude already has a status bar configured, the kit keeps it.
 
 ## Start with your AI assistant
 
@@ -18,7 +18,7 @@ The status bar uses native Codex fields. The notice reads the same rule file tha
 
 ## Roadmap
 
-1. See the project, model, reasoning effort, context, and limits in the Codex status bar.
+1. See the project, model, effort, context, and limits in the Codex and Claude Code status bars.
 2. Read the wrap-up notice to see what comes next and whether you need to act.
 3. Edit the shared rule and check the format in a new session with each agent.
 
@@ -28,21 +28,21 @@ The Playbook is in Portuguese.
 
 ## Technical setup
 
-Use Linux, Python 3.11 or later, and the Codex CLI. Choose the same rule file that Claude already uses, or follow the [Playbook](PLAYBOOK.md) to set up the shared rule. From the root of this kit, run the commands below with your own rule file path.
+Use Linux, Python 3.11 or later, the Codex CLI, and Claude Code for the second status bar. Choose the same rule file Claude already uses or follow the [playbook](PLAYBOOK.md) to set up the shared rule. From the root of this kit, replace the path with your own.
 
 ```bash
 python3 instalar.py --regra /caminho/para/avisos-terminal.md
 python3 -m unittest discover -s tests -v
 ```
 
-If Codex prompts you, review the hook with `/hooks`. The installer preserves any status bar fields you've already configured.
+If Codex prompts you, review the hook with the `/hooks` command. The installer preserves any Codex status bar fields and Claude `statusLine` settings that are already defined. Use `--sem-claude` to configure only Codex.
 
 ## The process from start to finish
 
 1. 🧠 Make sure you have Python 3.11+, the Codex CLI, and the rule from the `execucao-longa` repository. If an existing Claude installation loads the rule from a different path, choose one file that both agents can use.
-2. 🧠 From the project root, run `python3 instalar.py --regra /caminho/para/avisos-terminal.md`. Use `--codex-home` to specify the profile folder. The default is `~/.codex`.
-3. ⚙️ The installer configures the status bar if the profile still uses the defaults and registers a `SessionStart` hook. The links it creates point to the code in this repository and to the shared rule.
-4. 🧠 On a fresh installation, use `/hooks` in Codex to review and trust the new hook. In the next interactive session, check the status bar and the wrap-up notice.
+2. 🧠 From the root of this project, run `python3 instalar.py --regra /caminho/para/avisos-terminal.md`. Pass `--codex-home` with the path to your Codex profile directory. The default is `~/.codex`. Pass `--claude-home` with the path to your Claude configuration directory. The default is `CLAUDE_CONFIG_DIR` or `~/.claude`.
+3. ⚙️ For Codex, the installer configures the status bar if the profile still uses the defaults and registers a `SessionStart` hook. For Claude, it writes `statusLine` to `settings.json` if no status bar is configured. The links it creates point to the code in this kit and to the shared rule.
+4. 🧠 On a fresh installation, use `/hooks` in Codex to review and trust the new hook. In each agent’s next interactive session, verify that the status bar and wrap-up notice appear.
 5. 🤖 Run `python3 -m unittest discover -s tests -v` to test the kit with a temporary profile.
 
 The status bar updates in the terminal. Notices stay in the session history. For a long-running task, you can use `CONTINUAR.md` in the task's own folder to record where to pick up.

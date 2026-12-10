@@ -6,7 +6,7 @@
 <title>Statusline Agentes — Saiba o que falta no terminal</title>
 <meta name="description" content="Veja o contexto do Codex enquanto ele trabalha e leia o que foi feito, o próximo passo, a sua decisão e a situação no fim da tarefa.">
 <meta property="og:title" content="Statusline Agentes — Saiba o que ficou pendente">
-<meta property="og:description" content="Um kit para a barra do Codex e o aviso de fechamento compartilhado com o Claude.">
+<meta property="og:description" content="Um kit para as barras do Codex e do Claude Code e para o aviso de fechamento que os dois compartilham.">
 <meta property="og:image" content="https://inematds.github.io/statusline-agentes/guia/assets/banner.jpg">
 <link rel="canonical" href="https://inematds.github.io/statusline-agentes/guia/">
 <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/statusline-agentes/guia/">
@@ -289,7 +289,7 @@
   <div class="h-top">
     <h1><span class="marcao"><span class="nm">Statusline Agentes</span> <span class="esp">Barra e avisos no terminal</span></span><span class="vh">: </span>
     <span class="manchete"><span class="l">Veja o Codex trabalhar.</span> <span class="l">Saiba o que ficou pronto.</span> <span class="l"><em>Decida o que falta.</em></span></span></h1>
-    <p class="lead">Este kit configura a barra do Codex e um aviso de fechamento que segue a mesma regra do Claude. Quando a tarefa para, você lê o que foi feito, o próximo passo e se ainda precisa responder.</p>
+    <p class="lead">Este kit configura as barras do Codex e do Claude Code e um aviso de fechamento que segue a mesma regra nos dois. Quando a tarefa para, você lê o que foi feito, o próximo passo e se ainda precisa responder.</p>
   </div>
   <figure class="f2"><img src="assets/banner.jpg" alt="Statusline Agentes: saiba o que ficou pendente" width="1400" height="788"></figure>
   <div class="h-bot">
@@ -301,7 +301,7 @@
 <main>
 <section id="resumo"><div class="wrap"><div class="col">
   <p class="kicker">Em uma frase</p><h2>Sua sessão tem uma barra e um fechamento</h2>
-  <p class="frase"><strong>Você volta ao terminal e quer saber se a tarefa acabou ou espera por você.</strong> O Statusline Agentes configura a barra do Codex para você acompanhar a sessão. No fim de uma tarefa, o aviso diz o que foi feito, o que vem a seguir e se o terminal pode ser fechado. Para quem usa Claude e Codex, os dois podem ler a mesma regra de fechamento.</p>
+  <p class="frase"><strong>Você volta ao terminal e quer saber se a tarefa acabou ou espera por você.</strong> O Statusline Agentes configura as barras do Codex e do Claude Code para você acompanhar a sessão. No fim de uma tarefa, o aviso diz o que foi feito, o que vem a seguir e se o terminal pode ser fechado. Para quem usa Claude e Codex, os dois podem ler a mesma regra de fechamento.</p>
 </div></div></section>
 <section id="quem"><div class="wrap">
   <p class="kicker">Para quem</p><h2>Você usa agentes no terminal</h2>
@@ -340,13 +340,13 @@
 </div></section>
 <section id="precisa"><div class="wrap">
   <p class="kicker">Antes de instalar</p><h2>Onde o kit funciona</h2>
-  <div class="duas"><div class="bloco"><h3>Você precisa de</h3><ul class="lista sim"><li><div><strong>Codex no terminal.</strong><span>A configuração foi testada no Linux.</span></div></li><li><div><strong>A regra de fechamento.</strong><span>Se o Claude já usa uma regra, indique o mesmo arquivo ao configurar o Codex.</span></div></li></ul></div><div class="bloco"><h3>Limites do kit</h3><ul class="lista"><li><div><strong>O aviso depende do relato do agente.</strong><span>Confira a evidência da tarefa quando a decisão for importante.</span></div></li><li><div><strong>O terminal tem seu próprio rodapé.</strong><span>A barra do Codex aparece no terminal. O resumo pode ser pedido separadamente em outras interfaces.</span></div></li></ul></div></div>
+  <div class="duas"><div class="bloco"><h3>Você precisa de</h3><ul class="lista sim"><li><div><strong>Codex ou Claude Code no terminal.</strong><span>A configuração foi testada no Linux.</span></div></li><li><div><strong>A regra de fechamento.</strong><span>Se o Claude já usa uma regra, indique o mesmo arquivo ao configurar o Codex.</span></div></li></ul></div><div class="bloco"><h3>Limites do kit</h3><ul class="lista"><li><div><strong>O aviso depende do relato do agente.</strong><span>Confira a evidência da tarefa quando a decisão for importante.</span></div></li><li><div><strong>O terminal tem seu próprio rodapé.</strong><span>As barras aparecem no terminal. Se o Claude já tiver uma barra própria, o kit mantém a sua. O resumo pode ser pedido separadamente em outras interfaces.</span></div></li></ul></div></div>
 </div></section>
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">Na prática</p><h2>Copie o pedido para a sua IA</h2>
-  <ol class="tres"><li><p>Abra o Codex ou o Claude Code em uma pasta sua.</p></li><li><p>Cole o pedido e revise o que a IA propõe.</p></li><li><p>Depois que a IA instalar no seu perfil habitual, abra uma sessão nova do Codex e confira a barra e o aviso. Se o Codex pedir para liberar a rotina de aviso, aprove depois de conferi-la.</p></li></ol>
+  <ol class="tres"><li><p>Abra o Codex ou o Claude Code em uma pasta sua.</p></li><li><p>Cole o pedido e revise o que a IA propõe.</p></li><li><p>Depois que a IA instalar no seu perfil habitual, abra uma sessão nova do Codex e do Claude Code e confira a barra e o aviso. Se o Codex pedir para liberar a rotina de aviso, aprove depois de conferi-la.</p></li></ol>
   <div class="pedido"><div class="pedido-barra"><p>Copie este texto e cole na sua IA.</p><button class="btn" id="copiar" type="button"><span id="copiarTxt">Copiar o pedido</span></button></div>
-<pre id="pedidoTxt">Leia o projeto https://github.com/inematds/statusline-agentes e explique como ele instala a barra e os avisos do Codex. Veja se já tenho uma regra correspondente no Claude e me diga qual caminho seria compartilhado. Preserve minha configuração, use exemplos fictícios e aguarde minha autorização antes de alterar qualquer arquivo. Depois da minha autorização, teste primeiro em um perfil separado. Se passar, instale no meu perfil habitual do Codex e diga como conferir o primeiro aviso de fechamento.</pre></div>
+<pre id="pedidoTxt">Leia o projeto https://github.com/inematds/statusline-agentes e explique como ele instala as barras do Codex e do Claude Code e os avisos do Codex. Veja se já tenho uma regra correspondente no Claude e me diga qual caminho seria compartilhado. Preserve minha configuração, use exemplos fictícios e aguarde minha autorização antes de alterar qualquer arquivo. Depois da minha autorização, teste primeiro em um perfil separado. Se passar, instale nos meus perfis habituais do Codex e do Claude Code e diga como conferir a barra e o primeiro aviso de fechamento.</pre></div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3"><div class="bloco"><h3>Quer só entender?</h3><p class="mut"><a href="#jeitos">Veja os exemplos de barra e aviso.</a></p></div><div class="bloco"><h3>Onde baixar?</h3><p class="mut"><a href="https://github.com/inematds/statusline-agentes" target="_blank" rel="noopener">Abra o repositório do kit.</a></p></div><div class="bloco"><h3>Quer montar do zero?</h3><p class="mut"><a href="https://github.com/inematds/statusline-agentes/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a>.</p></div></div>
 </div></div></section>

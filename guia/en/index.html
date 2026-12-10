@@ -6,7 +6,7 @@
 <title>Statusline Agentes — See what's left in the terminal</title>
 <meta name="description" content="See how much context Codex has while it works. When a task ends, see what got done, what comes next, what you need to decide, and where things stand.">
 <meta property="og:title" content="Statusline Agentes — See what&#x27;s still pending">
-<meta property="og:description" content="A kit for the Codex status bar and a wrap-up notice that follows a rule shared with Claude.">
+<meta property="og:description" content="A kit for the Codex and Claude Code status bars and the wrap-up notice they share.">
 <meta property="og:image" content="https://inematds.github.io/statusline-agentes/guia/assets/banner-en.jpg">
 <link rel="canonical" href="https://inematds.github.io/statusline-agentes/guia/en/">
 <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/statusline-agentes/guia/">
@@ -289,7 +289,7 @@
   <div class="h-top">
     <h1><span class="marcao"><span class="nm">Statusline Agentes</span> <span class="esp">Status bar and notices in your terminal</span></span><span class="vh">: </span>
     <span class="manchete"><span class="l">Watch Codex work.</span> <span class="l">See what got done.</span> <span class="l"><em>Decide what to do next.</em></span></span></h1>
-    <p class="lead">This kit sets up the Codex status bar and a wrap-up notice that follows the same rule as Claude. When a task ends, you can see what got done, what comes next, and whether you still need to reply.</p>
+    <p class="lead">This kit configures the Codex and Claude Code status bars and a wrap-up notice that follows the same rule in both. When a task ends, you can see what got done, what comes next, and whether you still need to reply.</p>
   </div>
   <figure class="f2"><img src="../assets/banner-en.jpg" alt="Statusline Agentes — See what&#x27;s still pending" width="1400" height="788"></figure>
   <div class="h-bot">
@@ -301,7 +301,7 @@
 <main>
 <section id="resumo"><div class="wrap"><div class="col">
   <p class="kicker">In one sentence</p><h2>A status bar during the session and a notice at the end</h2>
-  <p class="frase"><strong>You return to the terminal and want to know whether the task is done or waiting for you.</strong> Statusline Agentes sets up the Codex status bar so you can follow the session. At the end of a task, the notice tells you what got done, what comes next, and whether you can close the terminal. If you use both Claude and Codex, they can read the same wrap-up rule.</p>
+  <p class="frase"><strong>You return to the terminal and want to know whether the task is done or waiting for you.</strong> Statusline Agentes configures the Codex and Claude Code status bars so you can keep track of your session. At the end of a task, the notice tells you what got done, what comes next, and whether you can close the terminal. If you use both Claude and Codex, they can read the same wrap-up rule.</p>
 </div></div></section>
 <section id="quem"><div class="wrap">
   <p class="kicker">Who it's for</p><h2>You use agents in the terminal</h2>
@@ -340,13 +340,13 @@
 </div></section>
 <section id="precisa"><div class="wrap">
   <p class="kicker">Before you install</p><h2>Where the kit works</h2>
-  <div class="duas"><div class="bloco"><h3>What you need</h3><ul class="lista sim"><li><div><strong>Codex in the terminal.</strong><span>The setup was tested on Linux.</span></div></li><li><div><strong>The wrap-up rule.</strong><span>If Claude already uses a wrap-up rule, point Codex to the same file during setup.</span></div></li></ul></div><div class="bloco"><h3>Kit limitations</h3><ul class="lista"><li><div><strong>The notice relies on what the agent reports.</strong><span>Check the evidence from the task when the decision matters.</span></div></li><li><div><strong>The status bar is part of the terminal interface.</strong><span>The Codex status bar appears in the terminal. In other interfaces, you can ask for the summary separately.</span></div></li></ul></div></div>
+  <div class="duas"><div class="bloco"><h3>What you need</h3><ul class="lista sim"><li><div><strong>Codex or Claude Code in the terminal.</strong><span>The setup was tested on Linux.</span></div></li><li><div><strong>The wrap-up rule.</strong><span>If Claude already uses a wrap-up rule, point Codex to the same file during setup.</span></div></li></ul></div><div class="bloco"><h3>Kit limitations</h3><ul class="lista"><li><div><strong>The notice relies on what the agent reports.</strong><span>Check the evidence from the task when the decision matters.</span></div></li><li><div><strong>The status bar is part of the terminal interface.</strong><span>The status bars appear in the terminal. If you already have your own status bar in Claude, the kit preserves it. You can request the summary separately in other interfaces.</span></div></li></ul></div></div>
 </div></section>
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">Try it</p><h2>Copy the prompt for your AI assistant</h2>
-  <ol class="tres"><li><p>Open Codex or Claude Code in one of your folders.</p></li><li><p>Paste the prompt and review what the AI proposes.</p></li><li><p>Once the AI installs the kit in your usual profile, open a new Codex session and check the status bar and notice. If Codex asks you to allow the notice routine, review it before approving.</p></li></ol>
+  <ol class="tres"><li><p>Open Codex or Claude Code in one of your folders.</p></li><li><p>Paste the prompt and review what the AI proposes.</p></li><li><p>After the AI installs the kit in your usual profile, start a new session in Codex and another in Claude Code, then check the status bar and the notice. If Codex asks you to authorize the notice routine, review it before approving it.</p></li></ol>
   <div class="pedido"><div class="pedido-barra"><p>Copy this text and paste it into your AI assistant.</p><button class="btn" id="copiar" type="button"><span id="copiarTxt">Copy the prompt</span></button></div>
-<pre id="pedidoTxt">Read the project at https://github.com/inematds/statusline-agentes and explain how it installs the Codex status bar and wrap-up notices. Check whether I already have a matching rule in Claude and tell me which file path the two would share. Preserve my settings, use fictional examples, and wait for my approval before changing any files. Once I approve, test in a separate profile first. If the test passes, install it in my usual Codex profile and tell me how to check the first wrap-up notice.</pre></div>
+<pre id="pedidoTxt">Read through the project at https://github.com/inematds/statusline-agentes and explain how it installs the Codex and Claude Code status bars and the Codex wrap-up notices. Check whether I already have a corresponding rule in Claude and tell me which path would be shared. Preserve my configuration, use fictional examples, and wait for my authorization before changing any files. Once I authorize it, test it in a separate profile first. If the test passes, install it in my usual Codex and Claude Code profiles and tell me how to check the status bar and the first wrap-up notice.</pre></div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3"><div class="bloco"><h3>Just want to see how it works?</h3><p class="mut"><a href="#jeitos">See examples of the status bar and notice.</a></p></div><div class="bloco"><h3>Where can I download it?</h3><p class="mut"><a href="https://github.com/inematds/statusline-agentes" target="_blank" rel="noopener">Open the kit repository.</a></p></div><div class="bloco"><h3>Want to build it from scratch?</h3><p class="mut"><a href="https://github.com/inematds/statusline-agentes/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (Playbook)</a>.</p></div></div>
 </div></div></section>

@@ -1,4 +1,4 @@
-"""Instala os avisos compartilhados e configura a barra do Codex CLI."""
+"""Instala os avisos compartilhados e configura as barras do Codex CLI e do Claude Code."""
 
 import argparse
 import json
@@ -74,6 +74,16 @@ def atualizar_json(original, comando):
     return json.dumps(dados, ensure_ascii=False, indent=2) + "\n"
 
 
+def configurar_barra_claude(original, comando):
+    dados = json.loads(original or "{}")
+    if not isinstance(dados, dict):
+        raise ValueError("O settings.json do Claude precisa ser um objeto JSON.")
+    if "statusLine" in dados:
+        return original
+    dados["statusLine"] = {"type": "command", "command": comando}
+    return json.dumps(dados, ensure_ascii=False, indent=2) + "\n"
+
+
 def gravar_config(caminho, original, atualizado):
     if atualizado == original:
         return
@@ -95,9 +105,21 @@ def gravar_config(caminho, original, atualizado):
         arquivo.unlink(missing_ok=True)
 
 
-def instalar(perfil, regra, migrar):
+def instalar(perfil, regra, migrar, claude=None):
     if not regra.is_file():
         raise ValueError(f"Arquivo de regras ausente: {regra}")
+    if claude is not None:
+        barra = claude / "statusline-agentes.py"
+        codigo_barra = Path(__file__).resolve().with_name("barra_claude.py")
+        if (barra.exists() or barra.is_symlink()) and not (
+            barra.is_symlink() and barra.resolve() == codigo_barra
+        ):
+            raise ValueError(f"Já existe uma instalação diferente em {barra}.")
+        settings = claude / "settings.json"
+        settings_atual = settings.read_text() if settings.exists() else ""
+        settings_novo = configurar_barra_claude(
+            settings_atual, shlex.join(["python3", str(barra)]),
+        )
     hooks = perfil / "hooks.json"
     pasta_hooks = hooks.resolve().parent / "hooks"
     executavel = pasta_hooks / "avisos-terminal.py"
@@ -138,10 +160,28 @@ def instalar(perfil, regra, migrar):
     gravar_config(hooks, hooks_atuais, hooks_novos)
     print(f"Instalação conferida em {perfil}")
 
+    if claude is not None:
+        if settings_novo == settings_atual and not barra.is_symlink():
+            print(f"Barra do Claude mantida: {settings} já define statusLine")
+        else:
+            claude.mkdir(parents=True, exist_ok=True)
+            if not barra.is_symlink():
+                barra.symlink_to(codigo_barra)
+            gravar_config(settings, settings_atual, settings_novo)
+            print(f"Barra do Claude conferida em {claude}")
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--codex-home", type=Path, default=Path.home() / ".codex")
+    parser.add_argument(
+        "--claude-home", type=Path,
+        default=Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude"),
+    )
+    parser.add_argument(
+        "--sem-claude", action="store_true",
+        help="Configura só o Codex e não mexe na barra do Claude.",
+    )
     parser.add_argument(
         "--regra", type=Path,
         default=Path.home() / "projetos/execucao-longa/regras/avisos-terminal.md",
@@ -156,6 +196,7 @@ if __name__ == "__main__":
             argumentos.codex_home.expanduser().resolve(),
             argumentos.regra.expanduser().resolve(),
             argumentos.migrar_hook_local,
+            None if argumentos.sem_claude else argumentos.claude_home.expanduser().resolve(),
         )
     except (OSError, ValueError) as erro:
         parser.exit(1, f"{erro}\n")
