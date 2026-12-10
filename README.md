@@ -1,8 +1,20 @@
 # Statusline Agentes
 
+[![Statusline Agentes](guia/assets/banner.jpg)](https://inematds.github.io/statusline-agentes/guia/)
+
+**PT** · [EN](README.en.md) · [ES](README.es.md) · [Guia](https://inematds.github.io/statusline-agentes/guia/)
+
+## O que é
+
 Veja o contexto e os limites do Codex enquanto ele trabalha. Ao fechar uma tarefa, saiba o que foi feito, o que vem a seguir, o que depende da sua resposta e se pode fechar o terminal.
 
 A barra usa os campos nativos do Codex. O aviso lê o mesmo arquivo que o Claude usa pelo `hook-longrun`. No Claude, a barra existente e o hook continuam sob a configuração dele.
+
+## Comece pela sua IA
+
+> Leia o Statusline Agentes, explique o que a barra mostra e veja se posso usar a mesma regra de fechamento no Claude e no Codex. Antes de modificar arquivos, me diga o que pretende alterar e espere minha autorização. Comece por um perfil de teste.
+
+---
 
 ## Roadmap
 
@@ -11,6 +23,17 @@ A barra usa os campos nativos do Codex. O aviso lê o mesmo arquivo que o Claude
 3. Edite a regra compartilhada e confira o formato em uma sessão nova de cada agente.
 
 O [playbook](PLAYBOOK.md) mostra como instalar, testar e recuperar a configuração. O kit fica neste repositório.
+
+## Instalação técnica
+
+Use Linux, Python 3.11 ou posterior e o Codex CLI. Escolha o mesmo arquivo de regra que o Claude já usa, ou siga o [playbook](PLAYBOOK.md) para preparar a regra compartilhada. Na raiz deste kit, substitua o caminho pelo seu.
+
+```bash
+python3 instalar.py --regra /caminho/para/avisos-terminal.md
+python3 -m unittest discover -s tests -v
+```
+
+Se o Codex solicitar, revise o hook pelo comando `/hooks`. O instalador mantém os campos da barra que já estiverem definidos.
 
 ## O processo, do início ao fim
 

@@ -1,0 +1,50 @@
+name: Publish guide to GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - guia/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Assemble public guide
+        run: |
+          mkdir -p _site/guia
+          rsync -a --exclude='*.codex.log' guia/ _site/guia/
+          touch _site/.nojekyll
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="pt-BR"><meta charset="utf-8"><title>Statusline Agentes</title>
+          <meta http-equiv="refresh" content="0;url=guia/">
+          <link rel="canonical" href="https://inematds.github.io/statusline-agentes/guia/">
+          <p><a href="guia/">Abrir o guia do Statusline Agentes</a></p>
+          </html>
+          HTML
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

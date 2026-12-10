@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statusline Agentes — Saiba o que falta no terminal</title>
+<meta name="description" content="Veja o contexto do Codex enquanto ele trabalha e leia o que foi feito, o próximo passo, a sua decisão e a situação no fim da tarefa.">
+<meta property="og:title" content="Statusline Agentes — Saiba o que ficou pendente">
+<meta property="og:description" content="Um kit para a barra do Codex e o aviso de fechamento compartilhado com o Claude.">
+<meta property="og:image" content="https://inematds.github.io/statusline-agentes/guia/assets/banner.jpg">
+<link rel="canonical" href="https://inematds.github.io/statusline-agentes/guia/">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/statusline-agentes/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/statusline-agentes/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/statusline-agentes/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+@media(prefers-reduced-motion:no-preference){.demo-ativa .amostra{animation:entrada-status .8s ease both}@keyframes entrada-status{from{opacity:.32;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+.demo .amostra{font-family:var(--mono);border-bottom:1px solid var(--line);padding:8px 0;margin:0}
+.demo button{margin:0 0 12px}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca"><a class="logo" href="#top">Statusline Agentes</a><span class="sep" aria-hidden="true">|</span><a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a><span class="sep" aria-hidden="true">-</span><a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a></span>
+  <nav class="menu" aria-label="Seções"><a href="#jeitos">Barra e aviso</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1><span class="marcao"><span class="nm">Statusline Agentes</span> <span class="esp">Barra e avisos no terminal</span></span><span class="vh">: </span>
+    <span class="manchete"><span class="l">Veja o Codex trabalhar.</span> <span class="l">Saiba o que ficou pronto.</span> <span class="l"><em>Decida o que falta.</em></span></span></h1>
+    <p class="lead">Este kit configura a barra do Codex e um aviso de fechamento que segue a mesma regra do Claude. Quando a tarefa para, você lê o que foi feito, o próximo passo e se ainda precisa responder.</p>
+  </div>
+  <figure class="f2"><img src="assets/banner.jpg" alt="Statusline Agentes: saiba o que ficou pendente" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a><a class="btn ghost" href="#jeitos">Ver exemplos</a></div>
+    <ul class="fatos"><li><span>Kit gratuito com código público.</span></li><li><span>Funciona no Codex de terminal.</span></li><li><span>Seis testes passaram em perfil isolado.</span></li></ul>
+  </div>
+  <figure class="f1"><img src="assets/hero.jpg" alt="Dois monitores com indicadores abstratos e cartões de tarefas" width="1100" height="733"></figure>
+</div></header>
+<main>
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">Em uma frase</p><h2>Sua sessão tem uma barra e um fechamento</h2>
+  <p class="frase"><strong>Você volta ao terminal e quer saber se a tarefa acabou ou espera por você.</strong> O Statusline Agentes configura a barra do Codex para você acompanhar a sessão. No fim de uma tarefa, o aviso diz o que foi feito, o que vem a seguir e se o terminal pode ser fechado. Para quem usa Claude e Codex, os dois podem ler a mesma regra de fechamento.</p>
+</div></div></section>
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quem</p><h2>Você usa agentes no terminal</h2>
+  <div class="publicos">
+    <article class="pub"><img class="quem-img" src="assets/quem-codex.jpg" alt="Estação de trabalho com um monitor" loading="lazy" width="760" height="507"><h3>Você trabalha no Codex</h3><p>Deixe o projeto, o modelo e o contexto à vista enquanto o agente trabalha.</p><p class="usa">Usa a barra e o aviso.</p></article>
+    <article class="pub"><img class="quem-img" src="assets/quem-dupla.jpg" alt="Dois monitores lado a lado numa bancada" loading="lazy" width="760" height="507"><h3>Você alterna entre Claude e Codex</h3><p>Ao mudar de agente, continue lendo o fechamento no mesmo formato.</p><p class="usa">Usa a regra compartilhada.</p></article>
+  </div>
+</div></section>
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="assets/banner-grade.jpg" alt="Projeto, modelo, contexto, limites, próximo passo e sua resposta" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco"><p class="kicker">Como funciona</p><h2>O trabalho fica visível em três momentos</h2>
+  <div class="passos">
+    <article class="passo"><header><span class="n">1</span><h3>Você abre uma sessão no terminal</h3></header><div class="quem"><span class="tag">Você</span><p>Começa ou retoma uma conversa no Codex.</p></div><p class="porque"><span>Por quê</span>A regra de aviso entra na sessão quando ela começa.</p></article>
+    <article class="passo"><header><span class="n">2</span><h3>O Codex mantém a barra à vista</h3></header><div class="quem"><span class="tag prog">O programa</span><p>Mostra a pasta de trabalho, o modelo e o espaço de conversa, além dos limites que a sua conta disponibiliza.</p></div><p class="porque"><span>Por quê</span>Você consulta esses dados sem interromper a tarefa.</p></article>
+    <article class="passo"><header><span class="n">3</span><h3>A IA fecha a tarefa com um aviso</h3></header><div class="quem"><span class="tag prog">A IA</span><p>Descreve o resultado, o próximo passo previsto e a decisão que precisa de você, quando houver.</p></div><p class="porque"><span>Por quê</span>Você sabe se pode sair ou se algo ainda depende da sessão.</p></article>
+  </div>
+</div></section>
+<section id="jeitos"><div class="wrap">
+  <p class="kicker">As duas peças</p><h2>O que fica na barra e o que entra no aviso</h2>
+  <div class="jeitos-l">
+    <article class="jeito-l">
+      <div class="bloco demo"><button type="button" class="btn ghost">Rever exemplo</button><p class="amostra">Projeto de exemplo · Modelo selecionado</p><p class="amostra">Contexto 75% livre · Limite semanal 60% livre</p><p class="mut">Valores ilustrativos</p></div>
+      <div class="jl-txt"><h3>Barra da sessão</h3><p class="bom">Consulte o estado enquanto o Codex trabalha.</p><p>O próprio Codex atualiza os campos disponíveis. A barra fica no rodapé do terminal.</p><p class="analogia"><b>Como no dia a dia:</b> o painel do carro mostra o nível de combustível enquanto você dirige.</p></div>
+    </article>
+    <article class="jeito-l">
+      <div class="bloco demo"><button type="button" class="btn ghost">Rever exemplo</button><p class="amostra">Terminei: exportei a prévia.</p><p class="amostra">Próximo: preparar a cópia final.</p><p class="amostra">Sua resposta: qual título você prefere?</p><p class="amostra">Situação: aguardando. Pode fechar.</p></div>
+      <div class="jl-txt"><h3>Aviso de fechamento</h3><p class="bom">Leia o resultado e saiba se ainda depende de você.</p><p>O aviso fica no histórico. Se a tarefa falhar, a primeira linha informa a falha.</p><p class="analogia"><b>Como no dia a dia:</b> um recado de passagem de turno registra o que foi resolvido e a decisão que ficou pendente.</p></div>
+    </article>
+  </div>
+  <div class="tabela-wrap" tabindex="0" aria-label="Comparação da barra e do aviso"><table class="tabela"><thead><tr><th>Peça</th><th>Quando aparece</th><th>O que você lê</th></tr></thead><tbody><tr><th>Barra</th><td>Durante a sessão</td><td>Projeto, modelo, contexto e limites disponíveis</td></tr><tr><th>Aviso</th><td>No fechamento</td><td>Resultado, próximo passo, resposta e situação</td></tr></tbody></table></div>
+</div></section>
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Questões importantes</p><h2>Em que situações você pode fechar?</h2>
+  <article class="jeito-l"><img class="quem-img" src="assets/questao-fechar.jpg" loading="lazy" alt="Laptop fechado e um cartão amarelo na mesa" width="760" height="507"><div class="jl-txt"><p class="num">1</p><h3>Quando só falta a sua decisão</h3><p>Se nenhum processo depende da sessão, deixe a pergunta no histórico e volte quando puder responder.</p><p class="analogia"><b>Como no dia a dia:</b> o recado continua na sua mesa até você voltar.</p></div></article>
+  <article class="jeito-l"><img class="quem-img" src="assets/questao-esperar.jpg" loading="lazy" alt="Monitor em atividade ao lado de uma luz azul" width="760" height="507"><div class="jl-txt"><p class="num">2</p><h3>Quando um processo ainda usa a sessão</h3><p>Se a tarefa está presa àquele terminal, mantenha-o aberto. Leia o motivo na linha de situação.</p><p class="analogia"><b>Como no dia a dia:</b> espere a gravação acabar antes de tirar o dispositivo.</p></div></article>
+</div></section>
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Antes de instalar</p><h2>Onde o kit funciona</h2>
+  <div class="duas"><div class="bloco"><h3>Você precisa de</h3><ul class="lista sim"><li><div><strong>Codex no terminal.</strong><span>A configuração foi testada no Linux.</span></div></li><li><div><strong>A regra de fechamento.</strong><span>Se o Claude já usa uma regra, indique o mesmo arquivo ao configurar o Codex.</span></div></li></ul></div><div class="bloco"><h3>Limites do kit</h3><ul class="lista"><li><div><strong>O aviso depende do relato do agente.</strong><span>Confira a evidência da tarefa quando a decisão for importante.</span></div></li><li><div><strong>O terminal tem seu próprio rodapé.</strong><span>A barra do Codex aparece no terminal. O resumo pode ser pedido separadamente em outras interfaces.</span></div></li></ul></div></div>
+</div></section>
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">Na prática</p><h2>Copie o pedido para a sua IA</h2>
+  <ol class="tres"><li><p>Abra o Codex ou o Claude Code em uma pasta sua.</p></li><li><p>Cole o pedido e revise o que a IA propõe.</p></li><li><p>Depois de aprovar, abra uma sessão nova e confira a barra e o aviso.</p></li></ol>
+  <div class="pedido"><div class="pedido-barra"><p>Copie este texto e cole na sua IA.</p><button class="btn" id="copiar" type="button"><span id="copiarTxt">Copiar o pedido</span></button></div>
+<pre id="pedidoTxt">Leia o projeto https://github.com/inematds/statusline-agentes e explique como ele instala a barra e os avisos do Codex. Veja se já tenho uma regra correspondente no Claude e me diga qual caminho seria compartilhado. Preserve minha configuração, use exemplos fictícios e aguarde minha autorização antes de alterar qualquer arquivo. Depois da minha autorização, teste primeiro em um perfil separado e me diga como conferir o primeiro fechamento.</pre></div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3"><div class="bloco"><h3>Quer só entender?</h3><p class="mut"><a href="#jeitos">Veja os exemplos de barra e aviso.</a></p></div><div class="bloco"><h3>Onde baixar?</h3><p class="mut"><a href="https://github.com/inematds/statusline-agentes" target="_blank" rel="noopener">Abra o repositório do kit.</a></p></div><div class="bloco"><h3>Quer montar do zero?</h3><p class="mut"><a href="https://github.com/inematds/statusline-agentes/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a>.</p></div></div>
+</div></div></section>
+<section id="video" hidden><!-- VIDEO: entra o explicavideo do projeto quando publicado --></section>
+<section id="prova"><div class="wrap">
+  <p class="kicker">Medido</p><h2>O que foi conferido antes de publicar</h2>
+  <div class="numeros"><div class="numero"><b>6 de 6</b><span>testes do kit passaram. Entre eles, instalar duas vezes, preservar os ajustes existentes e confirmar que a regra atualizada chega à sessão.</span></div><div class="numero"><b>1 sessão</b><span>aberta no Codex em Linux para conferir a barra e o aviso de fechamento.</span></div></div>
+  <p class="sub">Verificação em 9 de dezembro de 2026. Veja a <a href="https://github.com/inematds/statusline-agentes/tree/main/tests" target="_blank" rel="noopener">suíte de testes</a>.</p>
+</div></section>
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Perguntas</p><h2>O que costuma gerar dúvida</h2>
+  <div class="faq">
+    <details><summary>O kit é pago?</summary><p>O kit é gratuito. O seu acesso ao Codex ou ao Claude segue as condições da sua conta.</p></details>
+    <details><summary>Ele precisa divulgar o que escrevo no terminal?</summary><p>A integração lê a regra no seu computador. Os exemplos deste guia foram criados para demonstração.</p></details>
+    <details><summary>Vai trocar a barra que já configurei?</summary><p>O instalador preserva a lista existente de campos. Ele sugere uma lista inicial para perfis sem personalização.</p></details>
+    <details><summary>Onde fica a informação de uma tarefa antiga?</summary><p>O fechamento aparece no histórico da sessão. Abra a conversa correspondente para consultar o recado.</p></details>
+  </div>
+</div></div></section>
+<section class="fecho"><div class="wrap">
+  <h2>Quando você volta para o terminal, sabe qual decisão o agente está esperando?</h2>
+  <p>O Statusline Agentes está grátis no <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, direto na internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+  <p class="tresv"><a href="https://github.com/inematds/statusline-agentes/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero</a><a href="https://github.com/inematds/statusline-agentes" target="_blank" rel="noopener">O kit no GitHub</a></p>
+</div></section>
+</main>
+<footer><div class="wrap"><nav aria-label="Rodapé"><span>Statusline Agentes · kit do INEMA</span><a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a><a href="https://github.com/inematds/statusline-agentes" target="_blank" rel="noopener">GitHub</a></nav><button class="tema" id="tema" type="button">Tema claro</button></div></footer>
+<script>
+var T={temaClaro:'Tema claro',temaEscuro:'Tema escuro',copiado:'Copiado',avisoCopiado:'Pedido copiado.',selecione:'Selecione o texto e copie'};
+(function(){
+  var K='statusline-agentes-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+</script>
+<script>
+document.querySelectorAll('.demo button').forEach(function(btn) {
+  const panel=btn.closest('.demo');
+  btn.addEventListener('click',function(){
+    panel.classList.remove('demo-ativa');
+    void panel.offsetWidth;
+    panel.classList.add('demo-ativa');
+  });
+});
+</script>
+
+</body></html>
