@@ -47,3 +47,5 @@ O kit também traz a skill `session-handoff` em `skills/`. O instalador a liga e
 6. 🧠 Com a skill `session-handoff`, peça "handoff" antes de limpar a sessão. Ela grava o resumo em `handoffs/history/` e o índice em `handoffs/latest.md`, e uma sessão nova do Claude ou do Codex continua dali.
 
 A barra se atualiza na interface. Os avisos ficam no histórico da sessão. Um trabalho longo pode usar o `CONTINUAR.md` da sua própria pasta para guardar estado de retomada.
+
+O aviso de sessão parada fica fora deste kit. Depois de uma hora sem uso, o cache vence e ele lembra que o handoff já está salvo para você retomar com `/clear` e `/prime`. Esse aviso vem do `hook-longrun`, do projeto [execucao-longa](https://github.com/inematds/execucao-longa#sess%C3%A3o-parada-h%C3%A1-xh-o-cache-venceu--n%C3%A3o-%C3%A9-erro), e por enquanto só funciona no Claude Code. Instale-o por lá.
