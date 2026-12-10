@@ -272,9 +272,11 @@
     .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
   }
 
-@media(prefers-reduced-motion:no-preference){.demo-ativa .amostra{animation:entrada-status .8s ease both}@keyframes entrada-status{from{opacity:.32;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
-.demo .amostra{font-family:var(--mono);border-bottom:1px solid var(--line);padding:8px 0;margin:0}
-.demo button{margin:0 0 12px}
+.terminal-exemplo{margin:0;min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.terminal-exemplo a{display:block}
+.terminal-exemplo a:focus-visible{outline:2px solid var(--fill);outline-offset:-3px}
+.terminal-exemplo img{width:100%;height:auto;display:block}
+.terminal-exemplo figcaption,.hero .f1 figcaption{padding:8px 12px;color:var(--mut);font-size:.85rem}
 </style>
 </head>
 <body>
@@ -294,7 +296,7 @@
     <div class="cta"><a class="btn" href="#comecar">Copiar la solicitud y empezar</a><a class="btn ghost" href="#jeitos">Ver ejemplos</a></div>
     <ul class="fatos"><li><span>Kit gratuito con código público.</span></li><li><span>Funciona con Codex en el terminal.</span></li><li><span>Se superaron seis pruebas en un perfil aislado.</span></li></ul>
   </div>
-  <figure class="f1"><img src="../assets/hero.jpg" alt="Dos monitores con indicadores abstractos y tarjetas de tareas" width="1100" height="733"></figure>
+  <figure class="f1"><img src="../assets/terminal/es/hero.png" alt="Codex valida el catálogo. En el pie se ven catalogo-demo, main, el modelo y el nivel de razonamiento, 68% de contexto, 74% del límite de 5 horas y 42% del semanal disponibles." width="800" height="450"><figcaption>Simulación del terminal con datos ficticios.</figcaption></figure>
 </div></header>
 <main>
 <section id="resumo"><div class="wrap"><div class="col">
@@ -321,11 +323,11 @@
   <p class="kicker">Los dos componentes</p><h2>Qué muestra la barra y qué incluye el aviso</h2>
   <div class="jeitos-l">
     <article class="jeito-l">
-      <div class="bloco demo"><button type="button" class="btn ghost">Volver a ver el ejemplo</button><p class="amostra">Proyecto de ejemplo · Modelo seleccionado</p><p class="amostra">Contexto: 75% disponible · Límite semanal: 60% disponible</p><p class="mut">Valores ilustrativos</p></div>
+      <figure class="terminal-exemplo"><a href="../assets/terminal/es/hero.png"><img src="../assets/terminal/es/hero.png" alt="Codex valida el catálogo. En el pie se ven catalogo-demo, main, el modelo y el nivel de razonamiento, 68% de contexto, 74% del límite de 5 horas y 42% del semanal disponibles." width="800" height="450" loading="lazy"></a><figcaption>Simulación del terminal con datos ficticios. Haz clic en la imagen para ampliarla.</figcaption></figure>
       <div class="jl-txt"><h3>Barra de la sesión</h3><p class="bom">Consulta el estado mientras trabaja Codex.</p><p>Codex actualiza los campos disponibles. La barra aparece en la parte inferior del terminal.</p><p class="analogia"><b>Como en la vida diaria:</b> el tablero del auto muestra el nivel de combustible mientras conduces.</p></div>
     </article>
     <article class="jeito-l">
-      <div class="bloco demo"><button type="button" class="btn ghost">Volver a ver el ejemplo</button><p class="amostra">Terminé: exporté la vista previa.</p><p class="amostra">Siguiente paso: preparar la copia final.</p><p class="amostra">Tu respuesta: ¿qué título prefieres?</p><p class="amostra">Estado: en espera. Puedes cerrar el terminal.</p></div>
+      <figure class="terminal-exemplo"><a href="../assets/terminal-finish-es.png"><img src="../assets/terminal-finish-es.png" alt="El catálogo está validado. No quedan pendientes y puedes cerrar el terminal." width="800" height="450" loading="lazy"></a><figcaption>Simulación del terminal con datos ficticios. Haz clic en la imagen para ampliarla.</figcaption></figure>
       <div class="jl-txt"><h3>Aviso de cierre</h3><p class="bom">Lee el resultado y descubre si aún hace falta tu intervención.</p><p>El aviso queda en el historial. Si la tarea falla, la primera línea indica qué falló.</p><p class="analogia"><b>Como en la vida diaria:</b> una nota de cambio de turno deja constancia de lo que se resolvió y de la decisión pendiente.</p></div>
     </article>
   </div>
@@ -333,8 +335,8 @@
 </div></section>
 <section id="importantes"><div class="wrap">
   <p class="kicker">Dudas importantes</p><h2>¿En qué casos puedes cerrar el terminal?</h2>
-  <article class="jeito-l"><img class="quem-img" src="../assets/questao-fechar.jpg" loading="lazy" alt="Computadora portátil cerrada y una tarjeta amarilla sobre la mesa" width="760" height="507"><div class="jl-txt"><p class="num">1</p><h3>Cuando solo falta tu decisión</h3><p>Si ningún proceso depende de la sesión, deja la pregunta en el historial y vuelve cuando puedas responder.</p><p class="analogia"><b>Como en la vida diaria:</b> la nota sigue en tu escritorio hasta que vuelvas.</p></div></article>
-  <article class="jeito-l"><img class="quem-img" src="../assets/questao-esperar.jpg" loading="lazy" alt="Monitor encendido junto a una luz azul" width="760" height="507"><div class="jl-txt"><p class="num">2</p><h3>Cuando un proceso sigue usando la sesión</h3><p>Si la tarea depende de ese terminal, mantenlo abierto. Consulta el motivo en la línea de estado.</p><p class="analogia"><b>Como en la vida diaria:</b> espera a que termine la grabación antes de retirar el dispositivo.</p></div></article>
+  <article class="jeito-l"><figure class="terminal-exemplo"><a href="../assets/terminal-decision-es.png"><img src="../assets/terminal-decision-es.png" alt="Claude Code preparó dos portadas. La decisión queda en la conversación hasta que la retomes." width="800" height="450" loading="lazy"></a><figcaption>Simulación del terminal con datos ficticios. Haz clic en la imagen para ampliarla.</figcaption></figure><div class="jl-txt"><p class="num">1</p><h3>Cuando solo falta tu decisión</h3><p>Si ningún proceso depende de la sesión, deja la pregunta en el historial y vuelve cuando puedas responder.</p><p class="analogia"><b>Como en la vida diaria:</b> la nota sigue en tu escritorio hasta que vuelvas.</p></div></article>
+  <article class="jeito-l"><figure class="terminal-exemplo"><a href="../assets/terminal-running-es.png"><img src="../assets/terminal-running-es.png" alt="El video se está procesando y va por el 68%. Mantén el terminal abierto hasta que termine." width="800" height="450" loading="lazy"></a><figcaption>Simulación del terminal con datos ficticios. Haz clic en la imagen para ampliarla.</figcaption></figure><div class="jl-txt"><p class="num">2</p><h3>Cuando un proceso sigue usando la sesión</h3><p>Si la tarea depende de ese terminal, mantenlo abierto. Consulta el motivo en la línea de estado.</p><p class="analogia"><b>Como en la vida diaria:</b> espera a que termine la grabación antes de retirar el dispositivo.</p></div></article>
 </div></section>
 <section id="precisa"><div class="wrap">
   <p class="kicker">Antes de instalar</p><h2>Dónde funciona el kit</h2>
@@ -342,9 +344,9 @@
 </div></section>
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">En la práctica</p><h2>Copia la solicitud para tu IA</h2>
-  <ol class="tres"><li><p>Abre Codex o Claude Code en una de tus carpetas.</p></li><li><p>Pega la solicitud y revisa lo que propone la IA.</p></li><li><p>Tras dar tu aprobación, abre una sesión nueva y revisa la barra y el aviso.</p></li></ol>
+  <ol class="tres"><li><p>Abre Codex o Claude Code en una de tus carpetas.</p></li><li><p>Pega la solicitud y revisa lo que propone la IA.</p></li><li><p>Cuando la IA instale el kit en tu perfil habitual, abre una sesión nueva de Codex y revisa la barra y el aviso. Si Codex te pide que habilites la rutina de aviso, revísala antes de aprobarla.</p></li></ol>
   <div class="pedido"><div class="pedido-barra"><p>Copia este texto y pégalo en tu IA.</p><button class="btn" id="copiar" type="button"><span id="copiarTxt">Copiar la solicitud</span></button></div>
-<pre id="pedidoTxt">Lee el proyecto https://github.com/inematds/statusline-agentes y explica cómo instala la barra y los avisos de Codex. Comprueba si ya tengo una regla equivalente en Claude y dime qué ruta se compartiría. Conserva mi configuración, usa ejemplos ficticios y espera mi autorización antes de modificar cualquier archivo. Cuando te autorice, haz primero las pruebas en un perfil separado y dime cómo comprobar el primer aviso de cierre.</pre></div>
+<pre id="pedidoTxt">Lee el proyecto https://github.com/inematds/statusline-agentes y explica cómo instala la barra y los avisos de Codex. Comprueba si ya tengo una regla equivalente en Claude y dime qué ruta se compartiría. Conserva mi configuración, usa ejemplos ficticios y espera mi autorización antes de modificar cualquier archivo. Cuando te autorice, haz primero las pruebas en un perfil separado. Si pasan, instálalo en mi perfil habitual de Codex y dime cómo comprobar el primer aviso de cierre.</pre></div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3"><div class="bloco"><h3>¿Solo quieres entender cómo funciona?</h3><p class="mut"><a href="#jeitos">Consulta los ejemplos de la barra y el aviso.</a></p></div><div class="bloco"><h3>¿Dónde puedes descargarlo?</h3><p class="mut"><a href="https://github.com/inematds/statusline-agentes" target="_blank" rel="noopener">Abre el repositorio del kit.</a></p></div><div class="bloco"><h3>¿Quieres montarlo desde cero?</h3><p class="mut"><a href="https://github.com/inematds/statusline-agentes/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (Playbook)</a>.</p></div></div>
 </div></div></section>
@@ -406,15 +408,6 @@ var T={temaClaro:"Tema claro",temaEscuro:"Tema oscuro",copiado:"Copiado",avisoCo
   });
 })();
 </script>
-<script>
-document.querySelectorAll('.demo button').forEach(function(btn) {
-  const panel=btn.closest('.demo');
-  btn.addEventListener('click',function(){
-    panel.classList.remove('demo-ativa');
-    void panel.offsetWidth;
-    panel.classList.add('demo-ativa');
-  });
-});
-</script>
+
 
 </body></html>

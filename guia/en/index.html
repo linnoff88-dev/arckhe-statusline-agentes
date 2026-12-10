@@ -272,9 +272,11 @@
     .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
   }
 
-@media(prefers-reduced-motion:no-preference){.demo-ativa .amostra{animation:entrada-status .8s ease both}@keyframes entrada-status{from{opacity:.32;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
-.demo .amostra{font-family:var(--mono);border-bottom:1px solid var(--line);padding:8px 0;margin:0}
-.demo button{margin:0 0 12px}
+.terminal-exemplo{margin:0;min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.terminal-exemplo a{display:block}
+.terminal-exemplo a:focus-visible{outline:2px solid var(--fill);outline-offset:-3px}
+.terminal-exemplo img{width:100%;height:auto;display:block}
+.terminal-exemplo figcaption,.hero .f1 figcaption{padding:8px 12px;color:var(--mut);font-size:.85rem}
 </style>
 </head>
 <body>
@@ -294,7 +296,7 @@
     <div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a><a class="btn ghost" href="#jeitos">See examples</a></div>
     <ul class="fatos"><li><span>Free kit with publicly available code.</span></li><li><span>Works with Codex in the terminal.</span></li><li><span>Six tests passed in an isolated profile.</span></li></ul>
   </div>
-  <figure class="f1"><img src="../assets/hero.jpg" alt="Two monitors with abstract indicators and task cards" width="1100" height="733"></figure>
+  <figure class="f1"><img src="../assets/terminal/en/hero.png" alt="Codex validates the catalog. Its footer shows catalogo-demo, main, model and reasoning level, 68% context, 74% of the five-hour limit and 42% of the weekly limit remaining." width="800" height="450"><figcaption>Terminal simulation with fictional data.</figcaption></figure>
 </div></header>
 <main>
 <section id="resumo"><div class="wrap"><div class="col">
@@ -321,11 +323,11 @@
   <p class="kicker">The two parts</p><h2>What the status bar and notice show</h2>
   <div class="jeitos-l">
     <article class="jeito-l">
-      <div class="bloco demo"><button type="button" class="btn ghost">Review the example</button><p class="amostra">Example project · Selected model</p><p class="amostra">Context 75% remaining · Weekly limit 60% remaining</p><p class="mut">Illustrative values</p></div>
+      <figure class="terminal-exemplo"><a href="../assets/terminal/en/hero.png"><img src="../assets/terminal/en/hero.png" alt="Codex validates the catalog. Its footer shows catalogo-demo, main, model and reasoning level, 68% context, 74% of the five-hour limit and 42% of the weekly limit remaining." width="800" height="450" loading="lazy"></a><figcaption>Terminal simulation with fictional data. Click the image to enlarge.</figcaption></figure>
       <div class="jl-txt"><h3>Session status bar</h3><p class="bom">Check the session status while Codex works.</p><p>Codex updates the available fields. The status bar stays at the bottom of the terminal.</p><p class="analogia"><b>An everyday example</b> Your car's dashboard shows how much fuel you have left while you drive.</p></div>
     </article>
     <article class="jeito-l">
-      <div class="bloco demo"><button type="button" class="btn ghost">Review the example</button><p class="amostra">Done. I exported the preview.</p><p class="amostra">Next, I'll prepare the final copy.</p><p class="amostra">Which title do you prefer?</p><p class="amostra">I'm waiting for your reply. You can close the terminal.</p></div>
+      <figure class="terminal-exemplo"><a href="../assets/terminal-finish-en.png"><img src="../assets/terminal-finish-en.png" alt="The catalog passed validation. Nothing is pending. You can close the terminal." width="800" height="450" loading="lazy"></a><figcaption>Terminal simulation with fictional data. Click the image to enlarge.</figcaption></figure>
       <div class="jl-txt"><h3>Wrap-up notice</h3><p class="bom">Read the result and see whether anything still needs your input.</p><p>The notice stays in the session history. If the task fails, the first line reports the failure.</p><p class="analogia"><b>An everyday example</b> A shift handover note records what was resolved and what still needs a decision.</p></div>
     </article>
   </div>
@@ -333,8 +335,8 @@
 </div></section>
 <section id="importantes"><div class="wrap">
   <p class="kicker">Things to consider</p><h2>When can you close the terminal?</h2>
-  <article class="jeito-l"><img class="quem-img" src="../assets/questao-fechar.jpg" loading="lazy" alt="Closed laptop and a yellow card on the desk" width="760" height="507"><div class="jl-txt"><p class="num">1</p><h3>When only your decision is pending</h3><p>If no process depends on the session, leave the question in the history and return when you can answer.</p><p class="analogia"><b>An everyday example</b> A note on your desk will still be there when you get back.</p></div></article>
-  <article class="jeito-l"><img class="quem-img" src="../assets/questao-esperar.jpg" loading="lazy" alt="Active monitor beside a blue light" width="760" height="507"><div class="jl-txt"><p class="num">2</p><h3>When a process still uses the session</h3><p>If the task depends on that terminal, keep it open. The status line tells you why.</p><p class="analogia"><b>An everyday example</b> Wait for the device to finish writing before you unplug it.</p></div></article>
+  <article class="jeito-l"><figure class="terminal-exemplo"><a href="../assets/terminal-decision-en.png"><img src="../assets/terminal-decision-en.png" alt="Claude Code prepared two covers. The decision stays in the conversation until you resume it." width="800" height="450" loading="lazy"></a><figcaption>Terminal simulation with fictional data. Click the image to enlarge.</figcaption></figure><div class="jl-txt"><p class="num">1</p><h3>When only your decision is pending</h3><p>If no process depends on the session, leave the question in the history and return when you can answer.</p><p class="analogia"><b>An everyday example</b> A note on your desk will still be there when you get back.</p></div></article>
+  <article class="jeito-l"><figure class="terminal-exemplo"><a href="../assets/terminal-running-en.png"><img src="../assets/terminal-running-en.png" alt="The video is rendering at 68%. Keep the terminal open until the render finishes." width="800" height="450" loading="lazy"></a><figcaption>Terminal simulation with fictional data. Click the image to enlarge.</figcaption></figure><div class="jl-txt"><p class="num">2</p><h3>When a process still uses the session</h3><p>If the task depends on that terminal, keep it open. The status line tells you why.</p><p class="analogia"><b>An everyday example</b> Wait for the device to finish writing before you unplug it.</p></div></article>
 </div></section>
 <section id="precisa"><div class="wrap">
   <p class="kicker">Before you install</p><h2>Where the kit works</h2>
@@ -342,9 +344,9 @@
 </div></section>
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">Try it</p><h2>Copy the prompt for your AI assistant</h2>
-  <ol class="tres"><li><p>Open Codex or Claude Code in one of your folders.</p></li><li><p>Paste the prompt and review what the AI proposes.</p></li><li><p>After approving the changes, open a new session and check the status bar and notice.</p></li></ol>
+  <ol class="tres"><li><p>Open Codex or Claude Code in one of your folders.</p></li><li><p>Paste the prompt and review what the AI proposes.</p></li><li><p>Once the AI installs the kit in your usual profile, open a new Codex session and check the status bar and notice. If Codex asks you to allow the notice routine, review it before approving.</p></li></ol>
   <div class="pedido"><div class="pedido-barra"><p>Copy this text and paste it into your AI assistant.</p><button class="btn" id="copiar" type="button"><span id="copiarTxt">Copy the prompt</span></button></div>
-<pre id="pedidoTxt">Read the project at https://github.com/inematds/statusline-agentes and explain how it installs the Codex status bar and wrap-up notices. Check whether I already have a matching rule in Claude and tell me which file path the two would share. Preserve my settings, use fictional examples, and wait for my approval before changing any files. Once I approve, test in a separate profile first and tell me how to check the first wrap-up notice.</pre></div>
+<pre id="pedidoTxt">Read the project at https://github.com/inematds/statusline-agentes and explain how it installs the Codex status bar and wrap-up notices. Check whether I already have a matching rule in Claude and tell me which file path the two would share. Preserve my settings, use fictional examples, and wait for my approval before changing any files. Once I approve, test in a separate profile first. If the test passes, install it in my usual Codex profile and tell me how to check the first wrap-up notice.</pre></div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3"><div class="bloco"><h3>Just want to see how it works?</h3><p class="mut"><a href="#jeitos">See examples of the status bar and notice.</a></p></div><div class="bloco"><h3>Where can I download it?</h3><p class="mut"><a href="https://github.com/inematds/statusline-agentes" target="_blank" rel="noopener">Open the kit repository.</a></p></div><div class="bloco"><h3>Want to build it from scratch?</h3><p class="mut"><a href="https://github.com/inematds/statusline-agentes/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (Playbook)</a>.</p></div></div>
 </div></div></section>
@@ -406,15 +408,6 @@ var T={temaClaro:"Light theme",temaEscuro:"Dark theme",copiado:"Copied",avisoCop
   });
 })();
 </script>
-<script>
-document.querySelectorAll('.demo button').forEach(function(btn) {
-  const panel=btn.closest('.demo');
-  btn.addEventListener('click',function(){
-    panel.classList.remove('demo-ativa');
-    void panel.offsetWidth;
-    panel.classList.add('demo-ativa');
-  });
-});
-</script>
+
 
 </body></html>

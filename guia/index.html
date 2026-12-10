@@ -272,9 +272,11 @@
     .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
   }
 
-@media(prefers-reduced-motion:no-preference){.demo-ativa .amostra{animation:entrada-status .8s ease both}@keyframes entrada-status{from{opacity:.32;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
-.demo .amostra{font-family:var(--mono);border-bottom:1px solid var(--line);padding:8px 0;margin:0}
-.demo button{margin:0 0 12px}
+.terminal-exemplo{margin:0;min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.terminal-exemplo a{display:block}
+.terminal-exemplo a:focus-visible{outline:2px solid var(--fill);outline-offset:-3px}
+.terminal-exemplo img{width:100%;height:auto;display:block}
+.terminal-exemplo figcaption,.hero .f1 figcaption{padding:8px 12px;color:var(--mut);font-size:.85rem}
 </style>
 </head>
 <body>
@@ -294,7 +296,7 @@
     <div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a><a class="btn ghost" href="#jeitos">Ver exemplos</a></div>
     <ul class="fatos"><li><span>Kit gratuito com código público.</span></li><li><span>Funciona no Codex de terminal.</span></li><li><span>Seis testes passaram em perfil isolado.</span></li></ul>
   </div>
-  <figure class="f1"><img src="assets/hero.jpg" alt="Dois monitores com indicadores abstratos e cartões de tarefas" width="1100" height="733"></figure>
+  <figure class="f1"><img src="assets/terminal/pt/hero.png" alt="Codex durante a validação do catálogo. No rodapé, projeto catalogo-demo, branch main, modelo e esforço, 68% de contexto, 74% da janela de 5 horas e 42% da semana disponíveis." width="800" height="450"><figcaption>Simulação do terminal com dados fictícios.</figcaption></figure>
 </div></header>
 <main>
 <section id="resumo"><div class="wrap"><div class="col">
@@ -321,11 +323,11 @@
   <p class="kicker">As duas peças</p><h2>O que fica na barra e o que entra no aviso</h2>
   <div class="jeitos-l">
     <article class="jeito-l">
-      <div class="bloco demo"><button type="button" class="btn ghost">Rever exemplo</button><p class="amostra">Projeto de exemplo · Modelo selecionado</p><p class="amostra">Contexto 75% livre · Limite semanal 60% livre</p><p class="mut">Valores ilustrativos</p></div>
+      <figure class="terminal-exemplo"><a href="assets/terminal/pt/hero.png"><img src="assets/terminal/pt/hero.png" alt="Codex durante a validação do catálogo. No rodapé, projeto catalogo-demo, branch main, modelo e esforço, 68% de contexto, 74% da janela de 5 horas e 42% da semana disponíveis." width="800" height="450" loading="lazy"></a><figcaption>Simulação do terminal com dados fictícios. Clique na imagem para ampliar.</figcaption></figure>
       <div class="jl-txt"><h3>Barra da sessão</h3><p class="bom">Consulte o estado enquanto o Codex trabalha.</p><p>O próprio Codex atualiza os campos disponíveis. A barra fica no rodapé do terminal.</p><p class="analogia"><b>Como no dia a dia:</b> o painel do carro mostra o nível de combustível enquanto você dirige.</p></div>
     </article>
     <article class="jeito-l">
-      <div class="bloco demo"><button type="button" class="btn ghost">Rever exemplo</button><p class="amostra">Terminei: exportei a prévia.</p><p class="amostra">Próximo: preparar a cópia final.</p><p class="amostra">Sua resposta: qual título você prefere?</p><p class="amostra">Situação: aguardando. Pode fechar.</p></div>
+      <figure class="terminal-exemplo"><a href="assets/terminal-finish-pt.png"><img src="assets/terminal-finish-pt.png" alt="Catálogo validado. Nenhuma pendência. Situação concluída, pode fechar o terminal." width="800" height="450" loading="lazy"></a><figcaption>Simulação do terminal com dados fictícios. Clique na imagem para ampliar.</figcaption></figure>
       <div class="jl-txt"><h3>Aviso de fechamento</h3><p class="bom">Leia o resultado e saiba se ainda depende de você.</p><p>O aviso fica no histórico. Se a tarefa falhar, a primeira linha informa a falha.</p><p class="analogia"><b>Como no dia a dia:</b> um recado de passagem de turno registra o que foi resolvido e a decisão que ficou pendente.</p></div>
     </article>
   </div>
@@ -333,8 +335,8 @@
 </div></section>
 <section id="importantes"><div class="wrap">
   <p class="kicker">Questões importantes</p><h2>Em que situações você pode fechar?</h2>
-  <article class="jeito-l"><img class="quem-img" src="assets/questao-fechar.jpg" loading="lazy" alt="Laptop fechado e um cartão amarelo na mesa" width="760" height="507"><div class="jl-txt"><p class="num">1</p><h3>Quando só falta a sua decisão</h3><p>Se nenhum processo depende da sessão, deixe a pergunta no histórico e volte quando puder responder.</p><p class="analogia"><b>Como no dia a dia:</b> o recado continua na sua mesa até você voltar.</p></div></article>
-  <article class="jeito-l"><img class="quem-img" src="assets/questao-esperar.jpg" loading="lazy" alt="Monitor em atividade ao lado de uma luz azul" width="760" height="507"><div class="jl-txt"><p class="num">2</p><h3>Quando um processo ainda usa a sessão</h3><p>Se a tarefa está presa àquele terminal, mantenha-o aberto. Leia o motivo na linha de situação.</p><p class="analogia"><b>Como no dia a dia:</b> espere a gravação acabar antes de tirar o dispositivo.</p></div></article>
+  <article class="jeito-l"><figure class="terminal-exemplo"><a href="assets/terminal-decision-pt.png"><img src="assets/terminal-decision-pt.png" alt="Claude Code preparou duas capas. A escolha fica no histórico para quando você retomar a conversa." width="800" height="450" loading="lazy"></a><figcaption>Simulação do terminal com dados fictícios. Clique na imagem para ampliar.</figcaption></figure><div class="jl-txt"><p class="num">1</p><h3>Quando só falta a sua decisão</h3><p>Se nenhum processo depende da sessão, deixe a pergunta no histórico e volte quando puder responder.</p><p class="analogia"><b>Como no dia a dia:</b> o recado continua na sua mesa até você voltar.</p></div></article>
+  <article class="jeito-l"><figure class="terminal-exemplo"><a href="assets/terminal-running-pt.png"><img src="assets/terminal-running-pt.png" alt="Prévia em renderização a 68%. O terminal precisa ficar aberto até o render terminar." width="800" height="450" loading="lazy"></a><figcaption>Simulação do terminal com dados fictícios. Clique na imagem para ampliar.</figcaption></figure><div class="jl-txt"><p class="num">2</p><h3>Quando um processo ainda usa a sessão</h3><p>Se a tarefa está presa àquele terminal, mantenha-o aberto. Leia o motivo na linha de situação.</p><p class="analogia"><b>Como no dia a dia:</b> espere a gravação acabar antes de tirar o dispositivo.</p></div></article>
 </div></section>
 <section id="precisa"><div class="wrap">
   <p class="kicker">Antes de instalar</p><h2>Onde o kit funciona</h2>
@@ -342,9 +344,9 @@
 </div></section>
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">Na prática</p><h2>Copie o pedido para a sua IA</h2>
-  <ol class="tres"><li><p>Abra o Codex ou o Claude Code em uma pasta sua.</p></li><li><p>Cole o pedido e revise o que a IA propõe.</p></li><li><p>Depois de aprovar, abra uma sessão nova e confira a barra e o aviso.</p></li></ol>
+  <ol class="tres"><li><p>Abra o Codex ou o Claude Code em uma pasta sua.</p></li><li><p>Cole o pedido e revise o que a IA propõe.</p></li><li><p>Depois que a IA instalar no seu perfil habitual, abra uma sessão nova do Codex e confira a barra e o aviso. Se o Codex pedir para liberar a rotina de aviso, aprove depois de conferi-la.</p></li></ol>
   <div class="pedido"><div class="pedido-barra"><p>Copie este texto e cole na sua IA.</p><button class="btn" id="copiar" type="button"><span id="copiarTxt">Copiar o pedido</span></button></div>
-<pre id="pedidoTxt">Leia o projeto https://github.com/inematds/statusline-agentes e explique como ele instala a barra e os avisos do Codex. Veja se já tenho uma regra correspondente no Claude e me diga qual caminho seria compartilhado. Preserve minha configuração, use exemplos fictícios e aguarde minha autorização antes de alterar qualquer arquivo. Depois da minha autorização, teste primeiro em um perfil separado e me diga como conferir o primeiro fechamento.</pre></div>
+<pre id="pedidoTxt">Leia o projeto https://github.com/inematds/statusline-agentes e explique como ele instala a barra e os avisos do Codex. Veja se já tenho uma regra correspondente no Claude e me diga qual caminho seria compartilhado. Preserve minha configuração, use exemplos fictícios e aguarde minha autorização antes de alterar qualquer arquivo. Depois da minha autorização, teste primeiro em um perfil separado. Se passar, instale no meu perfil habitual do Codex e diga como conferir o primeiro aviso de fechamento.</pre></div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3"><div class="bloco"><h3>Quer só entender?</h3><p class="mut"><a href="#jeitos">Veja os exemplos de barra e aviso.</a></p></div><div class="bloco"><h3>Onde baixar?</h3><p class="mut"><a href="https://github.com/inematds/statusline-agentes" target="_blank" rel="noopener">Abra o repositório do kit.</a></p></div><div class="bloco"><h3>Quer montar do zero?</h3><p class="mut"><a href="https://github.com/inematds/statusline-agentes/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a>.</p></div></div>
 </div></div></section>
@@ -406,15 +408,6 @@ var T={temaClaro:'Tema claro',temaEscuro:'Tema escuro',copiado:'Copiado',avisoCo
   });
 })();
 </script>
-<script>
-document.querySelectorAll('.demo button').forEach(function(btn) {
-  const panel=btn.closest('.demo');
-  btn.addEventListener('click',function(){
-    panel.classList.remove('demo-ativa');
-    void panel.offsetWidth;
-    panel.classList.add('demo-ativa');
-  });
-});
-</script>
+
 
 </body></html>
