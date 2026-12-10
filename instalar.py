@@ -84,6 +84,21 @@ def configurar_barra_claude(original, comando):
     return json.dumps(dados, ensure_ascii=False, indent=2) + "\n"
 
 
+SKILL = Path(__file__).resolve().with_name("skills") / "session-handoff"
+
+
+def ligar_skill(pasta):
+    """Liga a skill session-handoff do kit em uma pasta de skills; mantém outra que já exista."""
+    destino = pasta / SKILL.name
+    if destino.is_symlink() and destino.resolve() == SKILL:
+        return f"Skill session-handoff conferida em {pasta}"
+    if destino.exists() or destino.is_symlink():
+        return f"Skill session-handoff mantida: {destino} já existe"
+    pasta.mkdir(parents=True, exist_ok=True)
+    destino.symlink_to(SKILL)
+    return f"Skill session-handoff instalada em {pasta}"
+
+
 def gravar_config(caminho, original, atualizado):
     if atualizado == original:
         return
@@ -105,7 +120,7 @@ def gravar_config(caminho, original, atualizado):
         arquivo.unlink(missing_ok=True)
 
 
-def instalar(perfil, regra, migrar, claude=None):
+def instalar(perfil, regra, migrar, claude=None, skills_codex=None, skill_claude=True):
     if not regra.is_file():
         raise ValueError(f"Arquivo de regras ausente: {regra}")
     if claude is not None:
@@ -169,6 +184,11 @@ def instalar(perfil, regra, migrar, claude=None):
                 barra.symlink_to(codigo_barra)
             gravar_config(settings, settings_atual, settings_novo)
             print(f"Barra do Claude conferida em {claude}")
+        if skill_claude:
+            print(ligar_skill(claude / "skills"))
+
+    if skills_codex is not None:
+        print(ligar_skill(skills_codex))
 
 
 if __name__ == "__main__":
@@ -181,6 +201,14 @@ if __name__ == "__main__":
     parser.add_argument(
         "--sem-claude", action="store_true",
         help="Configura só o Codex e não mexe na barra do Claude.",
+    )
+    parser.add_argument(
+        "--skills-codex", type=Path, default=Path.home() / ".agents/skills",
+        help="Pasta de skills do Codex que recebe a session-handoff.",
+    )
+    parser.add_argument(
+        "--sem-skill", action="store_true",
+        help="Não instala a skill session-handoff.",
     )
     parser.add_argument(
         "--regra", type=Path,
@@ -197,6 +225,8 @@ if __name__ == "__main__":
             argumentos.regra.expanduser().resolve(),
             argumentos.migrar_hook_local,
             None if argumentos.sem_claude else argumentos.claude_home.expanduser().resolve(),
+            None if argumentos.sem_skill else argumentos.skills_codex.expanduser().resolve(),
+            skill_claude=not argumentos.sem_skill,
         )
     except (OSError, ValueError) as erro:
         parser.exit(1, f"{erro}\n")

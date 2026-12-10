@@ -19,6 +19,7 @@ Use Linux, Python 3.11 ou posterior e Codex CLI. A barra do Claude precisa do Cl
 | `instalar.py` | Registra as opções da barra e o hook no perfil escolhido. |
 | `avisos_terminal.py` | Lê a regra e a entrega ao Codex quando a sessão é do terminal. |
 | `barra_claude.py` | Monta a barra do Claude Code com os campos que ele envia ao `statusLine`. |
+| `skills/session-handoff/` | Skill de handoff ligada no Claude (`~/.claude/skills`) e no Codex (`~/.agents/skills`). |
 | `tests/test_instalacao.py` | Confere instalação, preservação de configuração e execução do hook. |
 | `README.md` | Explica o fluxo de uso. |
 
@@ -46,7 +47,7 @@ Use Linux, Python 3.11 ou posterior e Codex CLI. A barra do Claude precisa do Cl
    regra_avisos="$HOME/projetos/execucao-longa/regras/avisos-terminal.md"
    perfil_teste=$(mktemp -d)
    claude_teste=$(mktemp -d)
-   python3 instalar.py --codex-home "$perfil_teste" --claude-home "$claude_teste" --regra "$regra_avisos"
+   python3 instalar.py --codex-home "$perfil_teste" --claude-home "$claude_teste" --skills-codex "$claude_teste/skills-codex" --regra "$regra_avisos"
    python3 -m json.tool "$perfil_teste/hooks.json"
    sed -n '/^status_line/p' "$perfil_teste/config.toml"
    readlink "$perfil_teste/hooks/avisos-terminal.md"
@@ -65,7 +66,7 @@ Use Linux, Python 3.11 ou posterior e Codex CLI. A barra do Claude precisa do Cl
    CODEX_HOME="$perfil_codex" codex
    ```
 
-   Se o Codex pedir login, entre com a sua conta antes do teste. Para um hook novo, digite `/hooks` no Codex. Revise o comando de `SessionStart`, confira se ele aponta para o hook deste kit e marque a entrada como confiável. Confira que ela aparece habilitada. O instalador usa `CLAUDE_CONFIG_DIR` ou `~/.claude` para o Claude. Se o `settings.json` já tiver `statusLine`, ele mantém a sua barra e avisa. Para não mexer no Claude, acrescente `--sem-claude`.
+   Se o Codex pedir login, entre com a sua conta antes do teste. Para um hook novo, digite `/hooks` no Codex. Revise o comando de `SessionStart`, confira se ele aponta para o hook deste kit e marque a entrada como confiável. Confira que ela aparece habilitada. O instalador usa `CLAUDE_CONFIG_DIR` ou `~/.claude` para o Claude. Se o `settings.json` já tiver `statusLine`, ele mantém a sua barra e avisa. Para não mexer no Claude, acrescente `--sem-claude`. O instalador também liga a skill `session-handoff` nas duas pastas de skills e mantém uma que já exista com esse nome. `--sem-skill` pula essa parte.
 5. 🧠 Abra uma sessão nova do Codex e outra do Claude Code e peça para rodar `python3 -m unittest discover -s tests -v` na raiz do kit. Confira o rodapé de cada uma e procure o bloco com `Terminei` ou `Falhou`, `Próximo` quando houver, `Sua resposta` quando depender de você e `Situação` na última linha.
 
    ```diff

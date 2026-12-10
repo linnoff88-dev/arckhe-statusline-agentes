@@ -144,6 +144,35 @@ class BarraClaudeTest(unittest.TestCase):
             instalar(self.perfil, self.regra, migrar=False, claude=self.claude)
         self.assertFalse(self.perfil.exists())
 
+    def test_instala_skill_nos_dois_e_mantem_a_existente(self):
+        skills_codex = self.base / "agents/skills"
+        instalar(self.perfil, self.regra, migrar=False, claude=self.claude, skills_codex=skills_codex)
+        for pasta in (self.claude / "skills", skills_codex):
+            skill = pasta / "session-handoff"
+            self.assertTrue(skill.is_symlink())
+            self.assertTrue((skill / "SKILL.md").is_file())
+            self.assertTrue((skill / "scripts/handoff-grava.py").is_file())
+        instalar(self.perfil, self.regra, migrar=False, claude=self.claude, skills_codex=skills_codex)
+
+        propria = self.base / "outra/skills"
+        (propria / "session-handoff").mkdir(parents=True)
+        (propria / "session-handoff/SKILL.md").write_text("minha\n")
+        instalar(self.perfil, self.regra, migrar=False, skills_codex=propria)
+        self.assertFalse((propria / "session-handoff").is_symlink())
+        self.assertEqual((propria / "session-handoff/SKILL.md").read_text(), "minha\n")
+
+    def test_skill_grava_handoff_no_projeto(self):
+        projeto = self.base / "projeto"
+        (projeto / "handoffs").mkdir(parents=True)
+        script = Path(__file__).resolve().parents[1] / "skills/session-handoff/scripts/handoff-grava.py"
+        subprocess.run(
+            [sys.executable, str(script), "--assunto", "teste", "--raiz", str(projeto), "--sem-commit"],
+            input="# Teste da skill\n\n## Objetivo\n" + "Conferir que a skill do kit grava o snapshot e o índice. " * 6 + "\n", text=True,
+            capture_output=True, check=True,
+        )
+        self.assertIn("teste", (projeto / "handoffs/latest.md").read_text())
+        self.assertEqual(len(list((projeto / "handoffs/history").glob("*-teste.md"))), 1)
+
     def test_barra_mostra_campos_nativos(self):
         instalar(self.perfil, self.regra, migrar=False, claude=self.claude)
         comando = json.loads((self.claude / "settings.json").read_text())["statusLine"]["command"]

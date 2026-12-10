@@ -35,6 +35,8 @@ python3 -m unittest discover -s tests -v
 
 Si Codex te lo pide, revisa el hook con el comando `/hooks`. El instalador conserva los campos de la barra de Codex y el `statusLine` de Claude que ya estén definidos. Usa `--sem-claude` para configurar solo Codex.
 
+El kit también incluye la skill `session-handoff` en `skills/`. El instalador la enlaza en `~/.claude/skills` y en `~/.agents/skills` (`--skills-codex` cambia la carpeta de Codex). Si ya existe una skill con ese nombre, se conserva. Usa `--sem-skill` para omitir su instalación.
+
 ## El proceso de principio a fin
 
 1. 🧠 Ten a mano Python 3.11+, Codex CLI y la regla del repositorio `execucao-longa`. Si ya tienes una instalación de Claude que carga la regla desde otra ruta, elige un archivo común.
@@ -42,5 +44,6 @@ Si Codex te lo pide, revisa el hook con el comando `/hooks`. El instalador conse
 3. ⚙️ En Codex, el instalador configura la barra si el perfil todavía usa los valores predeterminados y registra un hook `SessionStart`. En Claude, escribe `statusLine` en `settings.json` si todavía no hay una barra configurada. Los enlaces que crea apuntan al código de este kit y a la regla compartida.
 4. 🧠 En una instalación nueva, usa `/hooks` en Codex para revisar el nuevo hook y marcarlo como confiable. En la siguiente sesión interactiva de cada agente, comprueba que aparezcan la barra y el aviso de cierre.
 5. 🤖 Ejecuta `python3 -m unittest discover -s tests -v` para probar el kit con un perfil temporal.
+6. 🧠 Con la skill `session-handoff`, pide un "handoff" antes de limpiar la sesión. Guarda el resumen en `handoffs/history/` y el índice en `handoffs/latest.md`, y una nueva sesión de Claude o Codex retoma el trabajo desde ahí.
 
 La barra se actualiza en la interfaz. Los avisos quedan en el historial de la sesión. En una tarea larga, puedes usar el archivo `CONTINUAR.md` de su propia carpeta para guardar el estado y retomarla más adelante.

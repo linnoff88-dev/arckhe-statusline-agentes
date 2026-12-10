@@ -37,6 +37,8 @@ python3 -m unittest discover -s tests -v
 
 If Codex prompts you, review the hook with the `/hooks` command. The installer preserves any Codex status bar fields and Claude `statusLine` settings that are already defined. Use `--sem-claude` to configure only Codex.
 
+The kit also includes the `session-handoff` skill in `skills/`. The installer links it in `~/.claude/skills` and `~/.agents/skills` (`--skills-codex` changes the Codex directory). If a skill with that name already exists, it is kept. Use `--sem-skill` to skip installing it.
+
 ## The process from start to finish
 
 1. 🧠 Make sure you have Python 3.11+, the Codex CLI, and the rule from the `execucao-longa` repository. If an existing Claude installation loads the rule from a different path, choose one file that both agents can use.
@@ -44,5 +46,6 @@ If Codex prompts you, review the hook with the `/hooks` command. The installer p
 3. ⚙️ For Codex, the installer configures the status bar if the profile still uses the defaults and registers a `SessionStart` hook. For Claude, it writes `statusLine` to `settings.json` if no status bar is configured. The links it creates point to the code in this kit and to the shared rule.
 4. 🧠 On a fresh installation, use `/hooks` in Codex to review and trust the new hook. In each agent’s next interactive session, verify that the status bar and wrap-up notice appear.
 5. 🤖 Run `python3 -m unittest discover -s tests -v` to test the kit with a temporary profile.
+6. 🧠 With the `session-handoff` skill, ask for a "handoff" before clearing the session. It saves the summary in `handoffs/history/` and the index in `handoffs/latest.md`, and a new Claude or Codex session picks up from there.
 
 The status bar updates in the terminal. Notices stay in the session history. For a long-running task, you can use `CONTINUAR.md` in the task's own folder to record where to pick up.
