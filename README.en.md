@@ -1,8 +1,8 @@
 # Statusline Agentes
 
-[![Statusline Agentes](guia/assets/banner-en.jpg)](https://inematds.github.io/statusline-agentes/guia/en/)
+[![Statusline Agentes](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-statusline-agentes/guia/en/)
 
-[PT](README.md) · **EN** · [ES](README.es.md) · [Guide](https://inematds.github.io/statusline-agentes/guia/en/)
+[PT](README.md) · **EN** · [ES](README.es.md) · [Guide](https://linnoff88-dev.github.io/arckhe-statusline-agentes/guia/en/)
 
 ## What it is
 
@@ -50,4 +50,4 @@ The kit also includes the `session-handoff` skill in `skills/`. The installer li
 
 The status bar updates in the terminal. Notices stay in the session history. For a long-running task, you can use `CONTINUAR.md` in the task's own folder to record where to pick up.
 
-The idle session notice is separate from this kit. After an hour of inactivity, the cache expires and the notice reminds you that your handoff is already saved, so you can resume with `/clear` and `/prime`. The notice comes from `hook-longrun` in the [execucao-longa](https://github.com/inematds/execucao-longa#sess%C3%A3o-parada-h%C3%A1-xh-o-cache-venceu--n%C3%A3o-%C3%A9-erro) project and currently works only in Claude Code. Install it from that project.
+The idle session notice is separate from this kit. After an hour of inactivity, the cache expires and the notice reminds you that your handoff is already saved, so you can resume with `/clear` and `/prime`. The notice comes from `hook-longrun` in the [execucao-longa](https://github.com/linnoff88-dev/execucao-longa#sess%C3%A3o-parada-h%C3%A1-xh-o-cache-venceu--n%C3%A3o-%C3%A9-erro) project and currently works only in Claude Code. Install it from that project.

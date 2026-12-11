@@ -1,8 +1,8 @@
 # Statusline Agentes
 
-[![Statusline Agentes](guia/assets/banner-es.jpg)](https://inematds.github.io/statusline-agentes/guia/es/)
+[![Statusline Agentes](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-statusline-agentes/guia/es/)
 
-[PT](README.md) · [EN](README.en.md) · **ES** · [Guía](https://inematds.github.io/statusline-agentes/guia/es/)
+[PT](README.md) · [EN](README.en.md) · **ES** · [Guía](https://linnoff88-dev.github.io/arckhe-statusline-agentes/guia/es/)
 
 ## Qué es
 
@@ -48,4 +48,4 @@ El kit también incluye la skill `session-handoff` en `skills/`. El instalador l
 
 La barra se actualiza en la interfaz. Los avisos quedan en el historial de la sesión. En una tarea larga, puedes usar el archivo `CONTINUAR.md` de su propia carpeta para guardar el estado y retomarla más adelante.
 
-El aviso de inactividad de la sesión queda fuera de este kit. Tras una hora de inactividad, la caché caduca y el aviso te recuerda que el handoff ya está guardado para que puedas retomar el trabajo con `/clear` y `/prime`. El aviso viene de `hook-longrun`, del proyecto [execucao-longa](https://github.com/inematds/execucao-longa#sess%C3%A3o-parada-h%C3%A1-xh-o-cache-venceu--n%C3%A3o-%C3%A9-erro), y por ahora solo funciona en Claude Code. Instálalo desde ese proyecto.
+El aviso de inactividad de la sesión queda fuera de este kit. Tras una hora de inactividad, la caché caduca y el aviso te recuerda que el handoff ya está guardado para que puedas retomar el trabajo con `/clear` y `/prime`. El aviso viene de `hook-longrun`, del proyecto [execucao-longa](https://github.com/linnoff88-dev/execucao-longa#sess%C3%A3o-parada-h%C3%A1-xh-o-cache-venceu--n%C3%A3o-%C3%A9-erro), y por ahora solo funciona en Claude Code. Instálalo desde ese proyecto.

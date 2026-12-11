@@ -25,10 +25,10 @@ Use Linux, Python 3.11 ou posterior e Codex CLI. A barra do Claude precisa do Cl
 
 ## Montar do zero
 
-1. 🧠 Obtenha o arquivo `regras/avisos-terminal.md` do projeto `execucao-longa`. Se já usa o `hook-longrun`, passe o mesmo arquivo que ele lê. Se também estiver configurando o Claude do zero, siga a seção de instalação no README daquele projeto. [Instalação do hook no Claude](https://github.com/inematds/execucao-longa#instalar-uma-vez-por-m%C3%A1quina)
+1. 🧠 Obtenha o arquivo `regras/avisos-terminal.md` do projeto `execucao-longa`. Se já usa o `hook-longrun`, passe o mesmo arquivo que ele lê. Se também estiver configurando o Claude do zero, siga a seção de instalação no README daquele projeto. [Instalação do hook no Claude](https://github.com/linnoff88-dev/execucao-longa#instalar-uma-vez-por-m%C3%A1quina)
 
    ```bash
-   git clone https://github.com/inematds/execucao-longa.git "$HOME/projetos/execucao-longa"
+   git clone https://github.com/linnoff88-dev/execucao-longa.git "$HOME/projetos/execucao-longa"
    ```
 
    Use o comando de clone se ainda não tiver uma cópia. Confira se a regra já inclui a linha de situação.
@@ -86,4 +86,4 @@ Se o rodapé aparecer e o fechamento faltar, confira se o hook está habilitado 
 
 O instalador mantém `config.toml.antes-statusline`, `hooks.json.antes-statusline` e, no Claude, `settings.json.antes-statusline` ao lado dos arquivos originais que altera, inclusive quando o perfil os acessa por links. Para desfazer sem perder mudanças posteriores, use essas cópias como referência para remover o grupo instalado e, se foram acrescentados pelo kit, a lista `status_line` do Codex e o `statusLine` do Claude.
 
-O aviso de sessão parada fica fora deste kit. Depois de uma hora sem uso, o cache vence e ele lembra que o handoff já está salvo para você retomar com `/clear` e `/prime`. Esse aviso vem do `hook-longrun`, do projeto [execucao-longa](https://github.com/inematds/execucao-longa#sess%C3%A3o-parada-h%C3%A1-xh-o-cache-venceu--n%C3%A3o-%C3%A9-erro), e por enquanto só funciona no Claude Code. Instale-o seguindo o README daquele projeto.
+O aviso de sessão parada fica fora deste kit. Depois de uma hora sem uso, o cache vence e ele lembra que o handoff já está salvo para você retomar com `/clear` e `/prime`. Esse aviso vem do `hook-longrun`, do projeto [execucao-longa](https://github.com/linnoff88-dev/execucao-longa#sess%C3%A3o-parada-h%C3%A1-xh-o-cache-venceu--n%C3%A3o-%C3%A9-erro), e por enquanto só funciona no Claude Code. Instale-o seguindo o README daquele projeto.
