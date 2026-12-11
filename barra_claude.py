@@ -55,7 +55,9 @@ def montar(dados):
         usado = numero(campo(dados, "context_window", "used_percentage"))
         livre = None if usado is None else 100 - usado
     if livre is not None:
-        partes.append(f"contexto {livre}% livre")
+        # Desde a 2.1.336 a base é o ponto de auto-compactação, não a janela do modelo
+        # (com a auto-compactação desligada, volta a ser a janela inteira).
+        partes.append(f"contexto {livre}% livre até compactar")
 
     for rotulo, chave in (("5h", "five_hour"), ("semana", "seven_day")):
         uso = numero(campo(dados, "rate_limits", chave, "used_percentage"))

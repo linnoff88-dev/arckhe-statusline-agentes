@@ -192,7 +192,7 @@ class BarraClaudeTest(unittest.TestCase):
 
         self.assertEqual(
             executar(json.dumps(payload)),
-            "meu-projeto · Opus 5.5 high · contexto 66% livre · 5h 12% · semana 25%",
+            "meu-projeto · Opus 5.5 high · contexto 66% livre até compactar · 5h 12% · semana 25%",
         )
         self.assertEqual(executar("{}"), "Claude")
         self.assertEqual(executar(""), "Claude")

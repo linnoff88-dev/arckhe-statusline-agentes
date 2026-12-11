@@ -55,7 +55,7 @@ Use Linux, Python 3.11 ou posterior e Codex CLI. A barra do Claude precisa do Cl
    echo '{"workspace": {"project_dir": "/tmp/exemplo"}, "model": {"display_name": "Modelo"}, "context_window": {"remaining_percentage": 80}}' | python3 "$claude_teste/statusline-agentes.py"
    ```
 
-   Ajuste `regra_avisos` se o arquivo estiver em outro lugar. O último comando deve mostrar o caminho do arquivo compartilhado. O comando deve mostrar um grupo `SessionStart` com o caminho do hook. Em `config.toml`, a seção `[tui]` deve conter `status_line`. O `settings.json` do Claude deve ter `statusLine` apontando para `statusline-agentes.py`, e o último comando deve mostrar `exemplo · Modelo · contexto 80% livre`.
+   Ajuste `regra_avisos` se o arquivo estiver em outro lugar. O último comando deve mostrar o caminho do arquivo compartilhado. O comando deve mostrar um grupo `SessionStart` com o caminho do hook. Em `config.toml`, a seção `[tui]` deve conter `status_line`. O `settings.json` do Claude deve ter `statusLine` apontando para `statusline-agentes.py`, e o último comando deve mostrar `exemplo · Modelo · contexto 80% livre até compactar`.
 
 3. 🤖 Rode `python3 -m unittest discover -s tests -v`. A suíte monta perfis temporários e verifica a leitura da regra, a execução sem aviso fora do terminal e a preservação dos hooks e da barra configurada.
 4. 🧠 Instale no perfil que você usa. Se ele compartilhar `hooks.json` com outro perfil, o hook vai para o arquivo compartilhado e a barra é configurada no `config.toml` do perfil escolhido.
